@@ -1,0 +1,3107 @@
+local plr = game:GetService("Players")
+local lplr = plr.LocalPlayer
+
+--?쇱씠釉뚮윭由?異붽?
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+--???낅젰 GUI 諛?GUI?대쫫 ?뺤쓽
+local Window = Rayfield:CreateWindow({
+   Name = "[ VIP ] DxG SCRIPT HUB",
+   LoadingTitle = "[ VIP ] DxG SCRIPT HUB",
+   LoadingSubtitle = "[ VIP ] DxG SCRIPT HUB",
+   ConfigurationSaving = {
+      Enabled = false,
+      FolderName = nil,
+      FileName = "[ VIP ] DxG SCRIPT HUB"
+   },
+   Discord = {
+      Enabled = false,
+      Invite = "discord.gg/DxGscript",
+      RememberJoins = true
+   },
+   KeySystem = false,
+   KeySettings = {
+      Title = "[ VIP ] DxG SCRIPT HUB",
+      Subtitle = "FLOWER SCRIPT HUB",
+      Note = "Key = FLOWER",
+      FileName = "[ VIP ] DxG HUB KEY",
+      SaveKey = false,
+      GrabKeyFromSite = false,
+      Key = "FLOWER"
+   }
+})
+
+local MainTab = Window:CreateTab("플레이어", nil)
+local Section = MainTab:CreateSection("플레이어")
+
+Rayfield:Notify({
+   Title = "[ VIP ] DxG SCRIPT HUB",
+   Content = "[ VIP ] DxG SCRIPT HUB",
+   Duration = 6.5,
+   Image = nil,
+   Actions = {
+      Ignore = {
+         Name = "VIP Flower Script Hub",
+         Callback = function()
+      end
+   },
+},
+})
+
+local Button = MainTab:CreateButton({
+   Name = "플라이 [F]",
+   Callback = function()
+      repeat wait() 
+      until game.Players.LocalPlayer and game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:findFirstChild("Head") and game.Players.LocalPlayer.Character:findFirstChild("Humanoid") 
+      local mouse = game.Players.LocalPlayer:GetMouse() 
+      repeat wait() until mouse
+      local plr = game.Players.LocalPlayer 
+      local torso = plr.Character.Head 
+      local flying = false
+      local deb = true 
+      local ctrl = {f = 0, b = 0, l = 0, r = 0} 
+      local lastctrl = {f = 0, b = 0, l = 0, r = 0} 
+      local maxspeed = 400 
+      local speed = 5000 
+   
+      function Fly()
+         local bg = Instance.new("BodyGyro", torso) 
+         bg.P = 9e4 
+         bg.maxTorque = Vector3.new(9e9, 9e9, 9e9) 
+         bg.cframe = torso.CFrame 
+         local bv = Instance.new("BodyVelocity", torso) 
+         bv.velocity = Vector3.new(0,0.1,0) 
+         bv.maxForce = Vector3.new(9e9, 9e9, 9e9) 
+         repeat wait() 
+            plr.Character.Humanoid.PlatformStand = true 
+            if ctrl.l + ctrl.r ~= 0 or ctrl.f + ctrl.b ~= 0 then 
+               speed = speed+.5+(speed/maxspeed) 
+               if speed > maxspeed then 
+                  speed = maxspeed 
+               end 
+            elseif not (ctrl.l + ctrl.r ~= 0 or ctrl.f + ctrl.b ~= 0) and speed ~= 0 then 
+               speed = speed-1 
+               if speed < 0 then 
+                  speed = 0 
+               end 
+            end 
+            if (ctrl.l + ctrl.r) ~= 0 or (ctrl.f + ctrl.b) ~= 0 then 
+               bv.velocity = ((game.Workspace.CurrentCamera.CoordinateFrame.lookVector * (ctrl.f+ctrl.b)) + ((game.Workspace.CurrentCamera.CoordinateFrame * CFrame.new(ctrl.l+ctrl.r,(ctrl.f+ctrl.b)*.2,0).p) - game.Workspace.CurrentCamera.CoordinateFrame.p))*speed 
+               lastctrl = {f = ctrl.f, b = ctrl.b, l = ctrl.l, r = ctrl.r} 
+            elseif (ctrl.l + ctrl.r) == 0 and (ctrl.f + ctrl.b) == 0 and speed ~= 0 then 
+               bv.velocity = ((game.Workspace.CurrentCamera.CoordinateFrame.lookVector * (lastctrl.f+lastctrl.b)) + ((game.Workspace.CurrentCamera.CoordinateFrame * CFrame.new(lastctrl.l+lastctrl.r,(lastctrl.f+lastctrl.b)*.2,0).p) - game.Workspace.CurrentCamera.CoordinateFrame.p))*speed 
+            else 
+               bv.velocity = Vector3.new(0,0.1,0) 
+            end 
+            bg.cframe = game.Workspace.CurrentCamera.CoordinateFrame * CFrame.Angles(-math.rad((ctrl.f+ctrl.b)*50*speed/maxspeed),0,0) 
+         until not flying 
+         ctrl = {f = 0, b = 0, l = 0, r = 0} 
+         lastctrl = {f = 0, b = 0, l = 0, r = 0} 
+         speed = 0 
+         bg:Destroy() 
+         bv:Destroy() 
+         plr.Character.Humanoid.PlatformStand = false 
+      end 
+      mouse.KeyDown:connect(function(key) 
+         if key:lower() == "f" then
+            if flying then flying = false
+            else 
+               flying = true 
+               Fly() 
+            end 
+         elseif key:lower() == "w" then 
+            ctrl.f = 1 
+         elseif key:lower() == "s" then 
+            ctrl.b = -1 
+         elseif key:lower() == "a" then 
+            ctrl.l = -1 
+         elseif key:lower() == "d" then 
+            ctrl.r = 1 
+         end 
+      end) 
+      mouse.KeyUp:connect(function(key) 
+         if key:lower() == "w" then 
+            ctrl.f = 0 
+         elseif key:lower() == "s" then 
+            ctrl.b = 0 
+         elseif key:lower() == "a" then 
+            ctrl.l = 0 
+         elseif key:lower() == "d" then 
+            ctrl.r = 0 
+         end 
+      end)
+   end,
+})
+
+--?명겢由?湲곕뒫 踰꾪듉 ?앹꽦
+local Button = MainTab:CreateButton({
+   Name = "노클립",
+   Callback = function()
+      local Noclip = nil
+      local Clip = nil
+   
+      function noclip()
+         Clip = false
+         local function Nocl()
+            if Clip == false and game.Players.LocalPlayer.Character ~= nil then
+               for _,v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+                  if v:IsA('BasePart') and v.CanCollide and v.Name ~= floatName then
+                     v.CanCollide = false
+                  end
+               end
+            end
+            wait(0.21)
+         end
+         Noclip = game:GetService('RunService').Stepped:Connect(Nocl)
+      end
+   
+      function clip()
+         if Noclip then Noclip:Disconnect() end
+         Clip = true
+      end
+   
+      noclip() 
+   end,
+})
+
+--?ㅽ뵾??湲곕뒫 踰꾪듉 ?앹꽦
+local Slider = MainTab:CreateSlider({
+   Name = "속도조절",
+   Range = {0, 500},
+   Increment = 10,
+   Suffix = "",
+   CurrentValue = 16,
+   Flag = "Slider1",
+   Callback = function(Value)
+      game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (Value)
+   end,
+})
+
+--?먰봽 湲곕뒫 踰꾪듉 ?앹꽦
+local Slider = MainTab:CreateSlider({
+   Name = "점프 조절",
+   Range = {0, 500},
+   Increment = 10,
+   Suffix = "",
+   CurrentValue = 16,
+   Flag = "Slider1",
+   Callback = function(Value)
+      game.Players.LocalPlayer.Character.Humanoid.JumpPower = (Value)
+   end,
+})
+
+--?뚮씪??湲곕뒫 踰꾪듉 ?앹꽦
+local Button = MainTab:CreateButton({
+   Name = "무한 점프",
+   Callback = function()
+      local Player = game:GetService'Players'.LocalPlayer;
+      local UIS = game:GetService'UserInputService';
+      
+      _G.JumpHeight = 50;
+      
+      function Action(Object, Function) if Object ~= nil then Function(Object); end end
+      
+      UIS.InputBegan:connect(function(UserInput)
+         if UserInput.UserInputType == Enum.UserInputType.Keyboard and UserInput.KeyCode == Enum.KeyCode.Space then
+            Action(Player.Character.Humanoid, function(self)
+                  if self:GetState() == Enum.HumanoidStateType.Jumping or self:GetState() == Enum.HumanoidStateType.Freefall then
+                     Action(self.Parent.HumanoidRootPart, function(self)
+                        self.Velocity = Vector3.new(0, _G.JumpHeight, 0);
+                     end)
+                  end
+            end)
+         end
+      end)
+   end,
+})
+
+--李??좉린 湲곕뒫 踰꾪듉 ?앹꽦
+local Button = MainTab:CreateButton({
+   Name = "차 날기 [Z]",
+   Callback = function()
+   local hint = Instance.new("Hint",game.Players.LocalPlayer.PlayerGui)
+   hint.Name = game.JobId
+   repeat wait()
+   until game.Players.LocalPlayer and game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:findFirstChild("Torso") and game.Players.LocalPlayer.Character:findFirstChild("Humanoid")
+   local mouse = game.Players.LocalPlayer:GetMouse()
+   repeat wait() until mouse
+   local plr = game.Players.LocalPlayer
+   local torso = plr.Character.Torso
+   local flying = true
+   local deb = true
+   local ctrl = {f = 0, b = 0, l = 0, r = 0}
+   local lastctrl = {f = 0, b = 0, l = 0, r = 0}
+   local maxspeed = 500
+   local speed = 0
+
+   function Fly()
+      local bg = Instance.new("BodyGyro", torso)
+      bg.P = 9e4
+      bg.maxTorque = Vector3.new(9e9, 9e9, 9e9)
+      bg.cframe = torso.CFrame
+      local bv = Instance.new("BodyVelocity", torso)
+      bv.velocity = Vector3.new(0,0.1,0)
+      bv.maxForce = Vector3.new(9e9, 9e9, 9e9)
+      repeat wait()
+         plr.Character.Humanoid.PlatformStand = false
+         if ctrl.l + ctrl.r ~= 0 or ctrl.f + ctrl.b ~= 0 then
+            speed = speed+125.0+(speed/maxspeed)
+            if speed > maxspeed then
+               speed = maxspeed
+            end
+         elseif not (ctrl.l + ctrl.r ~= 0 or ctrl.f + ctrl.b ~= 0) and speed ~= 0 then
+            speed = speed-250
+            if speed < 0 then
+               speed = 0
+            end
+         end
+         if (ctrl.l + ctrl.r) ~= 0 or (ctrl.f + ctrl.b) ~= 0 then
+            bv.velocity = ((game.Workspace.CurrentCamera.CoordinateFrame.lookVector * (ctrl.f+ctrl.b)) + ((game.Workspace.CurrentCamera.CoordinateFrame * CFrame.new(ctrl.l+ctrl.r,(ctrl.f+ctrl.b)*.2,0).p) - game.Workspace.CurrentCamera.CoordinateFrame.p))*speed
+            lastctrl = {f = ctrl.f, b = ctrl.b, l = ctrl.l, r = ctrl.r}
+         elseif (ctrl.l + ctrl.r) == 0 and (ctrl.f + ctrl.b) == 0 and speed ~= 0 then
+            bv.velocity = ((game.Workspace.CurrentCamera.CoordinateFrame.lookVector * (lastctrl.f+lastctrl.b)) + ((game.Workspace.CurrentCamera.CoordinateFrame * CFrame.new(lastctrl.l+lastctrl.r,(lastctrl.f+lastctrl.b)*.2,0).p) - game.Workspace.CurrentCamera.CoordinateFrame.p))*speed
+         else
+            bv.velocity = Vector3.new(0,0.1,0)
+         end
+         bg.cframe = game.Workspace.CurrentCamera.CoordinateFrame * CFrame.Angles(-math.rad((ctrl.f+ctrl.b)*50*speed/maxspeed),0,0)
+      until not flying
+      ctrl = {f = 0, b = 0, l = 0, r = 0}
+      lastctrl = {f = 0, b = 0, l = 0, r = 0}
+      speed = 0
+      bg:Destroy()
+      bv:Destroy()
+      plr.Character.Humanoid.PlatformStand = false
+   end
+   mouse.KeyDown:connect(function(key)
+      if key:lower() == "z" then
+         if flying then flying = false
+         else
+            flying = true
+            Fly()
+         end
+      elseif key:lower() == "w" then
+         ctrl.f = 1
+      elseif key:lower() == "s" then
+         ctrl.b = -1
+      elseif key:lower() == "a" then
+         ctrl.l = -1
+      elseif key:lower() == "d" then
+         ctrl.r = 1
+      end
+   end)
+   mouse.KeyUp:connect(function(key)
+      if key:lower() == "w" then
+         ctrl.f = 0
+      elseif key:lower() == "s" then
+         ctrl.b = 0
+      elseif key:lower() == "a" then
+         ctrl.l = 0
+      elseif key:lower() == "d" then
+         ctrl.r = 0
+      end
+      wait(5)
+      hint:Destroy()
+   end)
+   Fly()
+end,
+})
+
+--?щ챸
+local Button = MainTab:CreateButton({
+   Name = "투명 [L]",
+   Callback = function()
+      local ScriptStarted = false
+      local Keybind = "L"
+      local Transparency = true
+      local NoClip = false
+      local Player = game:GetService("Players").LocalPlayer
+      local RealCharacter = Player.Character or Player.CharacterAdded:Wait()
+      local IsInvisible = false
+      RealCharacter.Archivable = true
+      local FakeCharacter = RealCharacter:Clone()
+      local Part
+      Part = Instance.new("Part", workspace)
+      Part.Anchored = true
+      Part.Size = Vector3.new(200, 1, 200)
+      Part.CFrame = CFrame.new(0, -500, 0)
+      Part.CanCollide = true
+      FakeCharacter.Parent = workspace
+      FakeCharacter.HumanoidRootPart.CFrame = Part.CFrame * CFrame.new(0, 5, 0)
+      for i, v in pairs(RealCharacter:GetChildren()) do
+      if v:IsA("LocalScript") then
+            local clone = v:Clone()
+            clone.Disabled = true
+            clone.Parent = FakeCharacter
+      end
+      end
+      if Transparency then
+      for i, v in pairs(FakeCharacter:GetDescendants()) do
+            if v:IsA("BasePart") then
+               v.Transparency = 0.7
+            end
+      end
+      end
+      local CanInvis = true
+      function RealCharacterDied()
+      CanInvis = false
+      RealCharacter:Destroy()
+      RealCharacter = Player.Character
+      CanInvis = true
+      isinvisible = false
+      FakeCharacter:Destroy()
+      workspace.CurrentCamera.CameraSubject = RealCharacter.Humanoid
+      RealCharacter.Archivable = true
+      FakeCharacter = RealCharacter:Clone()
+      Part:Destroy()
+      Part = Instance.new("Part", workspace)
+      Part.Anchored = true
+      Part.Size = Vector3.new(200, 1, 200)
+      Part.CFrame = CFrame.new(9999, 9999, 9999)
+      Part.CanCollide = true
+      FakeCharacter.Parent = workspace
+      FakeCharacter.HumanoidRootPart.CFrame = Part.CFrame * CFrame.new(0, 5, 0)
+      for i, v in pairs(RealCharacter:GetChildren()) do
+            if v:IsA("LocalScript") then
+               local clone = v:Clone()
+               clone.Disabled = true
+               clone.Parent = FakeCharacter
+            end
+      end
+      if Transparency then
+            for i, v in pairs(FakeCharacter:GetDescendants()) do
+               if v:IsA("BasePart") then
+                  v.Transparency = 0.7
+               end
+            end
+      end
+      RealCharacter.Humanoid.Died:Connect(function()
+      RealCharacter:Destroy()
+      FakeCharacter:Destroy()
+      end)
+      Player.CharacterAppearanceLoaded:Connect(RealCharacterDied)
+      end
+      RealCharacter.Humanoid.Died:Connect(function()
+      RealCharacter:Destroy()
+      FakeCharacter:Destroy()
+      end)
+      Player.CharacterAppearanceLoaded:Connect(RealCharacterDied)
+      local PseudoAnchor
+      game:GetService "RunService".RenderStepped:Connect(
+      function()
+            if PseudoAnchor ~= nil then
+               PseudoAnchor.CFrame = Part.CFrame * CFrame.new(0, 5, 0)
+            end
+            if NoClip then
+            FakeCharacter.Humanoid:ChangeState(11)
+            end
+      end
+      )
+      PseudoAnchor = FakeCharacter.HumanoidRootPart
+      local function Invisible()
+      if IsInvisible == false then
+            local StoredCF = RealCharacter.HumanoidRootPart.CFrame
+            RealCharacter.HumanoidRootPart.CFrame = FakeCharacter.HumanoidRootPart.CFrame
+            FakeCharacter.HumanoidRootPart.CFrame = StoredCF
+            RealCharacter.Humanoid:UnequipTools()
+            Player.Character = FakeCharacter
+            workspace.CurrentCamera.CameraSubject = FakeCharacter.Humanoid
+            PseudoAnchor = RealCharacter.HumanoidRootPart
+            for i, v in pairs(FakeCharacter:GetChildren()) do
+               if v:IsA("LocalScript") then
+                  v.Disabled = false
+               end
+            end
+            IsInvisible = true
+      else
+            local StoredCF = FakeCharacter.HumanoidRootPart.CFrame
+            FakeCharacter.HumanoidRootPart.CFrame = RealCharacter.HumanoidRootPart.CFrame
+      
+            RealCharacter.HumanoidRootPart.CFrame = StoredCF
+      
+            FakeCharacter.Humanoid:UnequipTools()
+            Player.Character = RealCharacter
+            workspace.CurrentCamera.CameraSubject = RealCharacter.Humanoid
+            PseudoAnchor = FakeCharacter.HumanoidRootPart
+            for i, v in pairs(FakeCharacter:GetChildren()) do
+               if v:IsA("LocalScript") then
+                  v.Disabled = true
+               end
+            end
+            IsInvisible = false
+      end
+      end
+      game:GetService("UserInputService").InputBegan:Connect(
+      function(key, gamep)
+            if gamep then
+               return
+            end
+            if key.KeyCode.Name:lower() == Keybind:lower() and CanInvis and RealCharacter and FakeCharacter then
+               if RealCharacter:FindFirstChild("HumanoidRootPart") and FakeCharacter:FindFirstChild("HumanoidRootPart") then
+                  Invisible()
+               end
+            end
+      end
+      )
+   end,
+})
+
+--?덈줈??李??앹꽦
+local TeleportTab = Window:CreateTab("텔레포트", nil)
+local Section = TeleportTab:CreateSection("플레이어")
+
+local Input = TeleportTab:CreateInput({
+   Name = "플레이어에게 텔레포트",
+   PlaceholderText = "닉네임",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(playerName)
+      local playerToTeleport = FindPlayerByName(playerName)
+      if playerToTeleport then
+         game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = playerToTeleport.Character.HumanoidRootPart.CFrame
+      else
+         print("플레이어를 찾을 수 없습니다. -[ VIP ] DxG SCRIPT HUB")
+      end
+   end,
+})
+
+-- ?대쫫???쇰?遺꾩쓣 ?ы븿?섏뿬 ?뚮젅?댁뼱瑜?李얜뒗 ?⑥닔
+function FindPlayerByName(name)
+   name = name:lower()
+   for _, player in pairs(game.Players:GetPlayers()) do
+      if string.find(player.Name:lower(), name, 1, true) then
+         return player
+      end
+   end
+   return nil
+end
+
+--?ㅽ룿
+local Section = TeleportTab:CreateSection("스폰")
+--?ㅽ룿?앹꽦
+local Button = TeleportTab:CreateButton({
+   Name = "스폰 생성",
+   Callback = function()
+      -- ?뚮젅?댁뼱瑜?李얠뒿?덈떎
+      local player = game.Players.LocalPlayer
+      -- ?꾩옱 罹먮┃?곕? 媛?몄샃?덈떎
+      local character = player.Character or player.CharacterAdded:Wait()
+      local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+      -- 泥댄겕?ъ씤?몃? ?ㅼ젙?섎뒗 ?⑥닔
+      local function setCheckpoint()
+         -- ?뚮젅?댁뼱???꾩옱 ?꾩튂瑜?泥댄겕?ъ씤?몃줈 ?ㅼ젙?⑸땲??
+         player:SetAttribute("Checkpoint", humanoidRootPart.Position)
+      end
+      -- 泥댄겕?ъ씤???ㅼ젙
+      setCheckpoint()
+      -- ?뚮젅?댁뼱媛 二쎌뿀????泥댄겕?ъ씤?몄뿉??由ъ뒪?고븯?꾨줉 ?ㅼ젙
+      player.CharacterAdded:Connect(function(character)
+         local checkpoint = player:GetAttribute("Checkpoint")
+         if checkpoint then
+            -- 由ъ뒪????泥댄겕?ъ씤?몃줈 ?대룞
+            local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+            humanoidRootPart.CFrame = CFrame.new(checkpoint)
+         end
+         character:WaitForChild("Humanoid").Died:Connect(function()
+            local checkpoint = player:GetAttribute("Checkpoint")
+            if checkpoint then
+                  -- 5珥??꾩뿉 由ъ뒪??
+                  wait(5)
+                  player:LoadCharacter() -- 罹먮┃?곕? ?ㅼ떆 濡쒕뱶 (由ъ뒪??
+
+                  -- 由ъ뒪????泥댄겕?ъ씤?몃줈 ?대룞
+                  player.CharacterAdded:Wait() -- ??罹먮┃?곌? 異붽????뚭퉴吏 湲곕떎由쎈땲??
+                  character = player.Character
+                  if character then
+                     local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+                     humanoidRootPart.CFrame = CFrame.new(checkpoint)
+                  end
+            end
+         end)
+      end)
+   end,
+})
+
+--?ㅽ룿??젣
+local Button = TeleportTab:CreateButton({
+   Name = "스폰 삭제",
+   Callback = function()
+      local player = game.Players.LocalPlayer
+
+      local function clearCheckpoint()
+         player:SetAttribute("Checkpoint", nil)
+         print("泥댄겕?ъ씤?멸? ??젣?섏뿀?듬땲?? -[ VIP ] DxG SCRIPT HUB")
+      end
+
+      clearCheckpoint()
+   end,
+})
+
+--?ㅽ룿 ?뷀룷
+local Button = TeleportTab:CreateButton({
+   Name = "스폰으로 텔레포트",
+   Callback = function()
+   local player = game.Players.LocalPlayer
+   -- ?뚮젅?댁뼱瑜??앹꽦??泥댄겕?ъ씤???꾩튂濡??붾젅?ы듃?섎뒗 ?⑥닔
+   local function teleportToCheckpoint()
+      local checkpoint = player:GetAttribute("Checkpoint")
+      if checkpoint then
+         if player.Character then
+               local humanoidRootPart = player.Character:FindFirstChild("HumanoidRootPart")
+               if humanoidRootPart then
+                  humanoidRootPart.CFrame = CFrame.new(checkpoint)
+               else
+               end
+         else
+         end
+      else
+      end
+   end
+   -- ?붾젅?ы듃 ?⑥닔 ?몄텧 ?덉떆
+   teleportToCheckpoint()
+end,
+})
+
+--?덈줈??李??앹꽦
+local ToolsTab = Window:CreateTab("도구", nil)
+local Section = ToolsTab:CreateSection("도구")
+
+--Btools 湲곕뒫 踰꾪듉 ?앹꽦
+local Button = ToolsTab:CreateButton({
+   Name = "Btools",
+   Callback = function()
+      a = Instance.new("HopperBin", game.Players.LocalPlayer.Backpack)
+      a.BinType = 2
+      b = Instance.new("HopperBin", game.Players.LocalPlayer.Backpack)
+      b.BinType = 3
+      c = Instance.new("HopperBin", game.Players.LocalPlayer.Backpack)
+      c.BinType = 4
+   end,
+})
+
+--?꾩씠??媛?몄삤湲?
+local Button = ToolsTab:CreateButton({
+   Name = "아이템 가져오기",
+   Callback = function()
+      local ScreenGui = Instance.new("ScreenGui")
+      local Frame = Instance.new("Frame")
+      local ScrollingFrame = Instance.new("ScrollingFrame")
+      local UIListLayout = Instance.new("UIListLayout")
+      local TextButton = Instance.new("TextButton")
+      local TextLabel = Instance.new("TextLabel")
+      local TextButton_2 = Instance.new("TextButton")
+
+      ScreenGui.Parent = game:GetService("CoreGui")
+      ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+      ScreenGui.ResetOnSpawn = false
+
+      Frame.Parent = ScreenGui
+      Frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+      Frame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+      Frame.BorderSizePixel = 0
+      Frame.Position = UDim2.new(0.0198675506, 0, 0.226415098, 0)
+      Frame.Size = UDim2.new(0, 200, 0, 300)
+
+      ScrollingFrame.Parent = Frame
+      ScrollingFrame.Active = true
+      ScrollingFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+      ScrollingFrame.BorderColor3 = Color3.fromRGB(34, 34, 34)
+      ScrollingFrame.BorderSizePixel = 0
+      ScrollingFrame.Position = UDim2.new(0, 0, 0.100000098, 0)
+      ScrollingFrame.Size = UDim2.new(0, 200, 0, 245)
+      ScrollingFrame.ScrollBarImageColor3 = Color3.fromRGB(34, 34, 34)
+
+      UIListLayout.Parent = ScrollingFrame
+      UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+
+      TextButton.Parent = ScrollingFrame
+      TextButton.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+      TextButton.BorderColor3 = Color3.fromRGB(34, 34, 34)
+      TextButton.Size = UDim2.new(0, 200, 0, 39)
+      TextButton.Visible = false
+      TextButton.Font = Enum.Font.SourceSans
+      TextButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+      TextButton.TextSize = 20.000
+      TextButton.TextWrapped = true
+      TextButton.TextScaled = true
+
+      TextLabel.Name = "Label"
+      TextLabel.Parent = Frame
+      TextLabel.BackgroundColor3 = Color3.fromRGB(34, 34, 34)
+      TextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
+      TextLabel.BorderSizePixel = 0
+      TextLabel.Size = UDim2.new(0, 200, 0, 30)
+      TextLabel.Font = Enum.Font.SourceSansBold
+      TextLabel.Text = "아이템 가져오기"
+      TextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+      TextLabel.TextScaled = true
+      TextLabel.TextSize = 10.000
+      TextLabel.TextStrokeColor3 = Color3.fromRGB(34, 34, 34)
+      TextLabel.TextWrapped = true
+
+      TextButton_2.Parent = Frame
+      TextButton_2.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+      TextButton_2.BorderColor3 = Color3.fromRGB(25, 25, 25)
+      TextButton_2.BorderSizePixel = 0
+      TextButton_2.Position = UDim2.new(0, 0, 0.916666687, 0)
+      TextButton_2.Size = UDim2.new(0, 200, 0, 24)
+      TextButton_2.Font = Enum.Font.SourceSans
+      TextButton_2.Text = "새로고침"
+      TextButton_2.TextColor3 = Color3.fromRGB(255, 255, 255)
+      TextButton_2.TextScaled = true
+      TextButton_2.TextSize = 10.000
+      TextButton_2.TextStrokeColor3 = Color3.fromRGB(25, 25, 25)
+      TextButton_2.TextWrapped = true
+
+      local function HEHE() -- Frame.LocalScript 
+         local script = Instance.new('LocalScript', Frame)
+
+         local button = script.Parent.ScrollingFrame.TextButton
+         button.Parent = nil
+         button.Name = "slaves"
+         local function updatelist()
+            for i, v in script.Parent.ScrollingFrame:GetDescendants() do
+               if v:IsA("TextButton") then
+                  v:Destroy()
+               end
+            end
+
+            local function cloneToBackpack(toolName)
+               local clonedTool = toolName:Clone()
+               clonedTool.Parent = game:GetService("Players").LocalPlayer:WaitForChild("Backpack")
+            end
+            for i, v in pairs(game:GetDescendants()) do
+               if v:IsA("Tool") and v.Parent.Parent ~= game:GetService("Players").LocalPlayer then
+                  local clonebutton = button:Clone()
+                  clonebutton.Parent = script.Parent.ScrollingFrame
+                  clonebutton.Visible = true
+                  clonebutton.Text = v.Name
+                  clonebutton.MouseButton1Click:Connect(function()
+                     cloneToBackpack(v)
+                  end)
+               end
+            end
+         end
+         script.Parent.TextButton.MouseButton1Click:Connect(updatelist)
+      end
+      coroutine.wrap(HEHE)()
+
+
+      local function HEHE() -- Frame.DragScript 
+         local script = Instance.new('LocalScript', Frame)
+
+         local UIS = game:GetService('UserInputService')
+         local frame = script.Parent
+         local dragToggle = nil
+         local dragSpeed = 0
+         local dragStart = nil
+         local startPos = nil
+
+         local function updateInput(input)
+            local delta = input.Position - dragStart
+            local position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X,
+               startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+            game:GetService('TweenService'):Create(frame, TweenInfo.new(dragSpeed), {
+               Position = position
+            }):Play()
+         end
+
+         frame.InputBegan:Connect(function(input)
+            if (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) then 
+               dragToggle = true
+               dragStart = input.Position
+               startPos = frame.Position
+               input.Changed:Connect(function()
+                  if input.UserInputState == Enum.UserInputState.End then
+                     dragToggle = false
+                  end
+               end)
+            end
+         end)
+
+         UIS.InputChanged:Connect(function(input)
+            if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+               if dragToggle then
+                  updateInput(input)
+               end
+            end
+         end)
+
+      end
+      coroutine.wrap(HEHE)()
+   end,
+})
+
+--?붾젅?ы듃 ??
+local Button = ToolsTab:CreateButton({
+   Name = "텔레포트 도구",
+   Callback = function()
+   mouse = game.Players.LocalPlayer:GetMouse()
+   tool = Instance.new("Tool")
+   tool.RequiresHandle = false
+   tool.Name = "[ VIP ] DxG SCRIPT HUB TP TOOL"
+   tool.Activated:connect(function()
+      local pos = mouse.Hit+Vector3.new(0,2.5,0)
+      pos = CFrame.new(pos.X,pos.Y,pos.Z)
+      game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = pos
+   end)
+   tool.Parent = game.Players.LocalPlayer.Backpack
+end,
+})
+
+--?덈줈??李??앹꽦
+local AimBotTap = Window:CreateTab("에임봇", nil)
+local Section = AimBotTap:CreateSection("에임봇")
+
+--?먯엫遊?湲곕뒫 蹂???ㅼ젙
+_G.aimbot = false
+local camera = game.Workspace.CurrentCamera
+local localplayer = game:GetService("Players").LocalPlayer
+
+--?먯엫遊??援щ퀎 X湲곕뒫 踰꾪듉 ?앹꽦
+local Toggle = AimBotTap:CreateToggle({
+   Name = "에임봇 [우클릭] [팀구별 X]",
+   CurrentValue = false,
+   Flag = "Toggle1",
+   Callback = function(Value)
+      if _G.aimbot == false then
+         _G.aimbot = true
+         function closestplayer()
+            local dist = math.huge
+            local target = nil
+            for i,v in pairs (game:GetService("Players"):GetPlayers()) do
+               if v ~= localplayer then
+                  if v.Character and v.Character:FindFirstChild("Head") and _G.aimbot and v.Character.Humanoid.Health > 0 then
+                     local magnitude = (v.Character.Head.Position - localplayer.Character.Head.Position).magnitude
+                     if magnitude < dist then
+                        dist = magnitude
+                        target = v
+                     end
+   
+                  end
+               end
+            end
+            return target
+         end
+   
+      else
+         _G.aimbot = false
+      end
+   
+   local settings = {
+      keybind = Enum.UserInputType.MouseButton2
+   }
+   
+   local UIS = game:GetService("UserInputService")
+   local aiming = false 
+   
+   UIS.InputBegan:Connect(function(inp)
+      if inp.UserInputType == settings.keybind then
+         aiming = true
+      end
+   end)
+   
+   UIS.InputEnded:Connect(function(inp)
+      if inp.UserInputType == settings.keybind then 
+         aiming = false
+      end
+   end)
+   
+   game:GetService("RunService").RenderStepped:Connect(function()
+      if aiming then
+         camera.CFrame = CFrame.new(camera.CFrame.Position,closestplayer().Character.Head.Position) 
+      end
+   end)
+   end,
+})
+
+--?먯엫遊??援щ퀎 O湲곕뒫 踰꾪듉 ?앹꽦
+local Toggle = AimBotTap:CreateToggle({
+   Name = "에임봇 [우클릭] [팀구별 O]",
+   CurrentValue = false,
+   Flag = "Toggle1",
+   Callback = function(Value)
+      if _G.aimbot == false then
+         _G.aimbot = true
+         function closestplayer()
+            local dist = math.huge
+            local target = nil
+            for i,v in pairs (game:GetService("Players"):GetPlayers()) do
+               if v ~= localplayer then
+                  if v.Character and v.Character:FindFirstChild("Head") and v.TeamColor ~= localplayer.TeamColor and _G.aimbot and v.Character.Humanoid.Health > 0 then
+                     local magnitude = (v.Character.Head.Position - localplayer.Character.Head.Position).magnitude
+                     if magnitude < dist then
+                        dist = magnitude
+                        target = v
+                     end
+   
+                  end
+               end
+            end
+            return target
+         end
+   
+      else
+         _G.aimbot = false
+      end
+   
+   local settings = {
+      keybind = Enum.UserInputType.MouseButton2
+   }
+   
+   local UIS = game:GetService("UserInputService")
+   local aiming = false 
+   
+   UIS.InputBegan:Connect(function(inp)
+      if inp.UserInputType == settings.keybind then
+         aiming = true
+      end
+   end)
+   
+   UIS.InputEnded:Connect(function(inp)
+      if inp.UserInputType == settings.keybind then 
+         aiming = false
+      end
+   end)
+   
+   game:GetService("RunService").RenderStepped:Connect(function()
+      if aiming then
+         camera.CFrame = CFrame.new(camera.CFrame.Position,closestplayer().Character.Head.Position) 
+      end
+   end)
+   end,
+})
+
+--FOV ?먯엫遊?
+local AIMBOT = false
+
+local Toggle = AimBotTap:CreateToggle({
+   Name = "FOV 에임봇 [우클릭] [팀구별 X]",
+   CurrentValue = false,
+   Flag = "Toggle",
+   Callback = function(Value)
+      AIMBOT = Value
+      if AIMBOT then
+            spawn(function()
+            local Players = game:GetService("Players")
+            local LocalPlayer  = Players.LocalPlayer
+            local Camera = workspace.CurrentCamera
+            local RunService = game:GetService("RunService")
+            local UserInputService = game:GetService("UserInputService")
+            local TweenService = game:GetService("TweenService")
+            local Holding = true
+            
+            _G.AimbotEnabled = true
+            _G.TeamCheck = false
+            _G.AimPart = "Head"
+            _G.Sensitivity = 0
+            
+            _G.CircleSides = 64
+            _G.CircleColor = Color3.fromRGB(255, 255, 255)
+            _G.CircleTransparency = 0.7
+            _G.CircleRadius = 150
+            _G.CircleFilled = false
+            _G.CircleVisible = true
+            _G.CircleThickness = 0
+            
+            local FOVCircle = Drawing.new("Circle")
+            FOVCircle.Position = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
+            FOVCircle.Radius = _G.CircleRadius
+            FOVCircle.Filled = _G.CircleFilled
+            FOVCircle.Color = _G.CircleColor
+            FOVCircle.Visible = _G.CircleVisible
+            FOVCircle.Transparency = _G.CircleTransparency
+            FOVCircle.NumSides = _G.CircleSides
+            FOVCircle.Thickness = _G.CircleThickness
+            
+            local function GetClosestPlayer()
+               local MaximumDistance = _G.CircleRadius
+               local Target = nil
+            
+               for _, v in next, Players:GetPlayers() do
+                  if v.Name ~= LocalPlayer.Name then
+                        if _G.TeamCheck == true then
+                           if v.Team ~= LocalPlayer.Team then
+                              if v.Character ~= nil then
+                                    if v.Character:FindFirstChild("HumanoidRootPart") ~= nil then
+                                       if v.Character:FindFirstChild("Humanoid") ~= nil and v.Character:FindFirstChild("Humanoid").Health ~= 0 then
+                                          local ScreenPoint = Camera:WorldToScreenPoint(v.Character:WaitForChild("HumanoidRootPart", math.huge).Position)
+                                          local VectorDistance = (Vector2.new(UserInputService:GetMouseLocation().X, UserInputService:GetMouseLocation ().Y) - Vector2.new(ScreenPoint.X, ScreenPoint.Y)).Magnitude
+            
+                                          if VectorDistance < MaximumDistance then
+                                                Target = v
+                                          end
+                                       end
+                                    end
+                              end
+                           end
+                        else
+                           if v.Character ~= nil then
+                              if v.Character:FindFirstChild("HumanoidRootPart") ~= nil then
+                                    if v.Character:FindFirstChild("Humanoid") ~= nil and v.Character:FindFirstChild("Humanoid").Health ~= 0 then
+                                       local ScreenPoint = Camera:WorldToScreenPoint(v.Character:WaitForChild("HumanoidRootPart", math.huge).Position)
+                                       local VectorDistance = (Vector2.new(UserInputService:GetMouseLocation().X, UserInputService:GetMouseLocation ().Y) - Vector2.new(ScreenPoint.X, ScreenPoint.Y)).Magnitude
+            
+                                       if VectorDistance < MaximumDistance then
+                                          Target = v
+                                       end
+                                    end
+                              end
+                           end
+                        end
+                  end
+               end
+               return Target
+            end
+            
+            UserInputService.InputBegan:Connect(function(Input)
+               if Input.UserInputType == Enum.UserInputType.MouseButton2 then
+                  Holding = true
+               end
+            end)
+            
+            UserInputService.InputEnded:Connect(function(Input)
+               if Input.UserInputType == Enum.UserInputType.MouseButton2 then
+                  Holding = false
+               end
+            end)
+            
+            RunService.RenderStepped:Connect(function ()
+               FOVCircle.Position = Vector2.new(UserInputService:GetMouseLocation().X, UserInputService:GetMouseLocation().Y)
+               FOVCircle.Radius = _G.CircleRadius
+               FOVCircle.Filled = _G.CircleFilled
+               FOVCircle.Color = _G.CircleColor
+               FOVCircle.Visible = _G.CircleVisible
+               FOVCircle.Transparency = _G.CircleTransparency
+               FOVCircle.NumSides = _G.CircleSides
+               FOVCircle.Thickness = _G.CircleThickness
+            
+            if Holding == true and _G.AimbotEnabled == true then
+               TweenService:Create (Camera, TweenInfo.new(_G.Sensitivity, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {CFrame = CFrame.new(Camera.CFrame.Position, GetClosestPlayer().Character[_G.AimPart].Position)}):Play()
+            end
+            end)
+      end)
+   else
+      _G.AimbotEnabled = false
+      _G.CircleVisible = false
+   end
+   end,
+})
+
+--ESP 湲곕뒫 踰꾪듉 ?앹꽦
+local Button = AimBotTap:CreateButton({
+   Name = "테두리 ESP",
+   Callback = function()
+      _G.FriendColor = Color3.fromRGB(0, 0, 255)
+      _G.EnemyColor = Color3.fromRGB(255, 0, 0)
+      _G.UseTeamColor = true
+
+      local Holder = Instance.new("Folder", game.CoreGui)
+      Holder.Name = "ESP"
+
+      local Box = Instance.new("BoxHandleAdornment")
+      Box.Name = "nilBox"
+      Box.Size = Vector3.new(1, 2, 1)
+      Box.Color3 = Color3.new(100 / 255, 100 / 255, 100 / 255)
+      Box.Transparency = 0.7
+      Box.ZIndex = 0
+      Box.AlwaysOnTop = false
+      Box.Visible = false
+
+      local NameTag = Instance.new("BillboardGui")
+      NameTag.Name = "nilNameTag"
+      NameTag.Enabled = false
+      NameTag.Size = UDim2.new(0, 200, 0, 50)
+      NameTag.AlwaysOnTop = true
+      NameTag.StudsOffset = Vector3.new(0, 1.8, 0)
+      local Tag = Instance.new("TextLabel", NameTag)
+      Tag.Name = "Tag"
+      Tag.BackgroundTransparency = 1
+      Tag.Position = UDim2.new(0, -50, 0, 0)
+      Tag.Size = UDim2.new(0, 300, 0, 20)
+      Tag.TextSize = 15
+      Tag.TextColor3 = Color3.new(100 / 255, 100 / 255, 100 / 255)
+      Tag.TextStrokeColor3 = Color3.new(0 / 255, 0 / 255, 0 / 255)
+      Tag.TextStrokeTransparency = 0.4
+      Tag.Text = "nil"
+      Tag.Font = Enum.Font.SourceSansBold
+      Tag.TextScaled = false
+
+      local LoadCharacter = function(v)
+         repeat wait() until v.Character ~= nil
+         v.Character:WaitForChild("Humanoid")
+         local vHolder = Holder:FindFirstChild(v.Name)
+         vHolder:ClearAllChildren()
+         local b = Box:Clone()
+         b.Name = v.Name .. "Box"
+         b.Adornee = v.Character
+         b.Parent = vHolder
+         local t = NameTag:Clone()
+         t.Name = v.Name .. "NameTag"
+         t.Enabled = true
+         t.Parent = vHolder
+         t.Adornee = v.Character:WaitForChild("Head", 5)
+         if not t.Adornee then
+            return UnloadCharacter(v)
+         end
+         t.Tag.Text = v.Name
+         b.Color3 = Color3.new(v.TeamColor.r, v.TeamColor.g, v.TeamColor.b)
+         t.Tag.TextColor3 = Color3.new(v.TeamColor.r, v.TeamColor.g, v.TeamColor.b)
+         local Update
+         local UpdateNameTag = function()
+            if not pcall(function()
+               v.Character.Humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+               local maxh = math.floor(v.Character.Humanoid.MaxHealth)
+               local h = math.floor(v.Character.Humanoid.Health)
+            end) then
+               Update:Disconnect()
+            end
+         end
+         UpdateNameTag()
+         Update = v.Character.Humanoid.Changed:Connect(UpdateNameTag)
+      end
+
+      local UnloadCharacter = function(v)
+         local vHolder = Holder:FindFirstChild(v.Name)
+         if vHolder and (vHolder:FindFirstChild(v.Name .. "Box") ~= nil or vHolder:FindFirstChild(v.Name .. "NameTag") ~= nil) then
+            vHolder:ClearAllChildren()
+         end
+      end
+
+      local LoadPlayer = function(v)
+         local vHolder = Instance.new("Folder", Holder)
+         vHolder.Name = v.Name
+         v.CharacterAdded:Connect(function()
+            pcall(LoadCharacter, v)
+         end)
+         v.CharacterRemoving:Connect(function()
+            pcall(UnloadCharacter, v)
+         end)
+         v.Changed:Connect(function(prop)
+            if prop == "TeamColor" then
+               UnloadCharacter(v)
+               wait()
+               LoadCharacter(v)
+            end
+         end)
+         LoadCharacter(v)
+      end
+
+      local UnloadPlayer = function(v)
+         UnloadCharacter(v)
+         local vHolder = Holder:FindFirstChild(v.Name)
+         if vHolder then
+            vHolder:Destroy()
+         end
+      end
+
+      for i,v in pairs(game:GetService("Players"):GetPlayers()) do
+         spawn(function() pcall(LoadPlayer, v) end)
+      end
+
+      game:GetService("Players").PlayerAdded:Connect(function(v)
+         pcall(LoadPlayer, v)
+      end)
+
+      game:GetService("Players").PlayerRemoving:Connect(function(v)
+         pcall(UnloadPlayer, v)
+      end)
+
+      game:GetService("Players").LocalPlayer.NameDisplayDistance = 0
+
+      if _G.DxG then
+         return
+      end
+
+      _G.DxG = "DxG SCRIPT HUB"
+
+      local players = game:GetService("Players")
+      local plr = players.LocalPlayer
+
+      function esp(target, color)
+         if target.Character then
+            if not target.Character:FindFirstChild("GetReal") then
+                  local highlight = Instance.new("Highlight")
+                  highlight.RobloxLocked = true
+                  highlight.Name = "GetReal"
+                  highlight.Adornee = target.Character
+                  highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+                  highlight.FillColor = color
+                  highlight.Parent = target.Character
+            else
+                  target.Character.GetReal.FillColor = color
+            end
+         end
+      end
+
+      while task.wait() do
+         for i, v in pairs(players:GetPlayers()) do
+            if v ~= plr then
+                  esp(v, _G.UseTeamColor and v.TeamColor.Color or ((plr.TeamColor == v.TeamColor) and _G.FriendColor or _G.EnemyColor))
+            end
+         end
+      end
+   end,
+})
+
+--?덊듃諛뺤뒪 ESP
+local Button = AimBotTap:CreateButton({
+   Name = "히트박스 ESP",
+   Callback = function()
+   _G.WRDESPEnabled = nil 
+   _G.WRDESPBoxes = nil 
+   _G.WRDESPTeamColors = nil 
+   _G.WRDESPTracers = nil
+   _G.WRDESPNames = nil 
+
+   if not _G.WRDESPLoaded then    
+
+      local ESP = {
+         Enabled = false,
+         Boxes = true,
+         BoxShift = CFrame.new(0,-1.5,0),
+         BoxSize = Vector3.new(4,6,0),
+         Color = Color3.fromRGB(255, 170, 0),
+         FaceCamera = false,
+         Names = true,
+         TeamColor = true,
+         Thickness = 2,
+         AttachShift = 1,
+         TeamMates = true,
+         Players = true,
+
+         Objects = setmetatable({}, {__mode="kv"}),
+         Overrides = {}
+      }
+
+      --Declarations--
+      local cam = workspace.CurrentCamera
+      local plrs = game:GetService("Players")
+      local plr = plrs.LocalPlayer
+      local mouse = plr:GetMouse()
+
+      local V3new = Vector3.new
+      local WorldToViewportPoint = cam.WorldToViewportPoint
+
+      --Functions--
+      local function Draw(obj, props)
+         local new = Drawing.new(obj)
+
+         props = props or {}
+         for i,v in pairs(props) do
+            new[i] = v
+         end
+         return new
+      end
+
+      function ESP:GetTeam(p)
+         local ov = self.Overrides.GetTeam
+         if ov then
+            return ov(p)
+         end
+
+         return p and p.Team
+      end
+
+      function ESP:IsTeamMate(p)
+         local ov = self.Overrides.IsTeamMate
+         if ov then
+            return ov(p)
+         end
+
+         return self:GetTeam(p) == self:GetTeam(plr)
+      end
+
+      function ESP:GetColor(obj)
+         local ov = self.Overrides.GetColor
+         if ov then
+            return ov(obj)
+         end
+         local p = self:GetPlrFromChar(obj)
+         return p and self.TeamColor and p.Team and p.Team.TeamColor.Color or self.Color
+      end
+
+      function ESP:GetPlrFromChar(char)
+         local ov = self.Overrides.GetPlrFromChar
+         if ov then
+            return ov(char)
+         end
+
+         return plrs:GetPlayerFromCharacter(char)
+      end
+
+      function ESP:Toggle(bool)
+         self.Enabled = bool
+         if not bool then
+            for i,v in pairs(self.Objects) do
+               if v.Type == "Box" then --fov circle etc
+                  if v.Temporary then
+                     v:Remove()
+                  else
+                     for i,v in pairs(v.Components) do
+                        v.Visible = false
+                     end
+                  end
+               end
+            end
+         end
+      end
+
+      function ESP:GetBox(obj)
+         return self.Objects[obj]
+      end
+
+      function ESP:AddObjectListener(parent, options)
+         local function NewListener(c)
+            if type(options.Type) == "string" and c:IsA(options.Type) or options.Type == nil then
+               if type(options.Name) == "string" and c.Name == options.Name or options.Name == nil then
+                  if not options.Validator or options.Validator(c) then
+                     local box = ESP:Add(c, {
+                        PrimaryPart = type(options.PrimaryPart) == "string" and c:WaitForChild(options.PrimaryPart) or type(options.PrimaryPart) == "function" and options.PrimaryPart(c),
+                        Color = type(options.Color) == "function" and options.Color(c) or options.Color,
+                        ColorDynamic = options.ColorDynamic,
+                        Name = type(options.CustomName) == "function" and options.CustomName(c) or options.CustomName,
+                        IsEnabled = options.IsEnabled,
+                        RenderInNil = options.RenderInNil
+                     })
+                     --TODO: add a better way of passing options
+                     if options.OnAdded then
+                        coroutine.wrap(options.OnAdded)(box)
+                     end
+                  end
+               end
+            end
+         end
+
+         if options.Recursive then
+            parent.DescendantAdded:Connect(NewListener)
+            for i,v in pairs(parent:GetDescendants()) do
+               coroutine.wrap(NewListener)(v)
+            end
+         else
+            parent.ChildAdded:Connect(NewListener)
+            for i,v in pairs(parent:GetChildren()) do
+               coroutine.wrap(NewListener)(v)
+            end
+         end
+      end
+
+      local boxBase = {}
+      boxBase.__index = boxBase
+
+      function boxBase:Remove()
+         ESP.Objects[self.Object] = nil
+         for i,v in pairs(self.Components) do
+            v.Visible = false
+            v:Remove()
+            self.Components[i] = nil
+         end
+      end
+
+      function boxBase:Update()
+         if not self.PrimaryPart then
+            --warn("not supposed to print", self.Object)
+            return self:Remove()
+         end
+
+         local color
+         if ESP.Highlighted == self.Object then
+            color = ESP.HighlightColor
+         else
+            color = self.Color or self.ColorDynamic and self:ColorDynamic() or ESP:GetColor(self.Object) or ESP.Color
+         end
+
+         local allow = true
+         if ESP.Overrides.UpdateAllow and not ESP.Overrides.UpdateAllow(self) then
+            allow = false
+         end
+         if self.Player and not ESP.TeamMates and ESP:IsTeamMate(self.Player) then
+            allow = false
+         end
+         if self.Player and not ESP.Players then
+            allow = false
+         end
+         if self.IsEnabled and (type(self.IsEnabled) == "string" and not ESP[self.IsEnabled] or type(self.IsEnabled) == "function" and not self:IsEnabled()) then
+            allow = false
+         end
+         if not workspace:IsAncestorOf(self.PrimaryPart) and not self.RenderInNil then
+            allow = false
+         end
+
+         if not allow then
+            for i,v in pairs(self.Components) do
+               v.Visible = false
+            end
+            return
+         end
+
+         if ESP.Highlighted == self.Object then
+            color = ESP.HighlightColor
+         end
+
+         --calculations--
+         local cf = self.PrimaryPart.CFrame
+         if ESP.FaceCamera then
+            cf = CFrame.new(cf.p, cam.CFrame.p)
+         end
+         local size = self.Size
+         local locs = {
+            TopLeft = cf * ESP.BoxShift * CFrame.new(size.X/2,size.Y/2,0),
+            TopRight = cf * ESP.BoxShift * CFrame.new(-size.X/2,size.Y/2,0),
+            BottomLeft = cf * ESP.BoxShift * CFrame.new(size.X/2,-size.Y/2,0),
+            BottomRight = cf * ESP.BoxShift * CFrame.new(-size.X/2,-size.Y/2,0),
+            TagPos = cf * ESP.BoxShift * CFrame.new(0,size.Y/2,0),
+            Torso = cf * ESP.BoxShift
+         }
+
+         if ESP.Boxes then
+            local TopLeft, Vis1 = WorldToViewportPoint(cam, locs.TopLeft.p)
+            local TopRight, Vis2 = WorldToViewportPoint(cam, locs.TopRight.p)
+            local BottomLeft, Vis3 = WorldToViewportPoint(cam, locs.BottomLeft.p)
+            local BottomRight, Vis4 = WorldToViewportPoint(cam, locs.BottomRight.p)
+
+            if self.Components.Quad then
+               if Vis1 or Vis2 or Vis3 or Vis4 then
+                  self.Components.Quad.Visible = true
+                  self.Components.Quad.PointA = Vector2.new(TopRight.X, TopRight.Y)
+                  self.Components.Quad.PointB = Vector2.new(TopLeft.X, TopLeft.Y)
+                  self.Components.Quad.PointC = Vector2.new(BottomLeft.X, BottomLeft.Y)
+                  self.Components.Quad.PointD = Vector2.new(BottomRight.X, BottomRight.Y)
+                  self.Components.Quad.Color = color
+               else
+                  self.Components.Quad.Visible = false
+               end
+            end
+         else
+            self.Components.Quad.Visible = false
+         end
+
+         if ESP.Names then
+            local TagPos, Vis5 = WorldToViewportPoint(cam, locs.TagPos.p)
+
+            if Vis5 then
+               self.Components.Name.Visible = true
+               self.Components.Name.Position = Vector2.new(TagPos.X, TagPos.Y)
+               self.Components.Name.Text = self.Name
+               self.Components.Name.Color = color
+
+               self.Components.Distance.Visible = true
+               self.Components.Distance.Position = Vector2.new(TagPos.X, TagPos.Y + 14)
+               self.Components.Distance.Text = math.floor((cam.CFrame.p - cf.p).magnitude) .."m away"
+               self.Components.Distance.Color = color
+            else
+               self.Components.Name.Visible = false
+               self.Components.Distance.Visible = false
+            end
+         else
+            self.Components.Name.Visible = false
+            self.Components.Distance.Visible = false
+         end
+
+         if ESP.Tracers then
+            local TorsoPos, Vis6 = WorldToViewportPoint(cam, locs.Torso.p)
+
+            if Vis6 then
+               self.Components.Tracer.Visible = true
+               self.Components.Tracer.From = Vector2.new(TorsoPos.X, TorsoPos.Y)
+               self.Components.Tracer.To = Vector2.new(cam.ViewportSize.X/2,cam.ViewportSize.Y/ESP.AttachShift)
+               self.Components.Tracer.Color = color
+            else
+               self.Components.Tracer.Visible = false
+            end
+         else
+            self.Components.Tracer.Visible = false
+         end
+      end
+
+      function ESP:Add(obj, options)
+         if not obj.Parent and not options.RenderInNil then
+            return warn(obj, "has no parent")
+         end
+
+         local box = setmetatable({
+            Name = options.Name or obj.Name,
+            Type = "Box",
+            Color = options.Color --[[or self:GetColor(obj)]],
+            Size = options.Size or self.BoxSize,
+            Object = obj,
+            Player = options.Player or plrs:GetPlayerFromCharacter(obj),
+            PrimaryPart = options.PrimaryPart or obj.ClassName == "Model" and (obj.PrimaryPart or obj:FindFirstChild("HumanoidRootPart") or obj:FindFirstChildWhichIsA("BasePart")) or obj:IsA("BasePart") and obj,
+            Components = {},
+            IsEnabled = options.IsEnabled,
+            Temporary = options.Temporary,
+            ColorDynamic = options.ColorDynamic,
+            RenderInNil = options.RenderInNil
+         }, boxBase)
+
+         if self:GetBox(obj) then
+            self:GetBox(obj):Remove()
+         end
+
+         box.Components["Quad"] = Draw("Quad", {
+            Thickness = self.Thickness,
+            Color = color,
+            Transparency = 1,
+            Filled = false,
+            Visible = self.Enabled and self.Boxes
+         })
+         box.Components["Name"] = Draw("Text", {
+            Text = box.Name,
+            Color = box.Color,
+            Center = true,
+            Outline = true,
+            Size = 19,
+            Visible = self.Enabled and self.Names
+         })
+         box.Components["Distance"] = Draw("Text", {
+            Color = box.Color,
+            Center = true,
+            Outline = true,
+            Size = 19,
+            Visible = self.Enabled and self.Names
+         })
+
+         box.Components["Tracer"] = Draw("Line", {
+            Thickness = ESP.Thickness,
+            Color = box.Color,
+            Transparency = 1,
+            Visible = self.Enabled and self.Tracers
+         })
+         self.Objects[obj] = box
+
+         obj.AncestryChanged:Connect(function(_, parent)
+            if parent == nil and ESP.AutoRemove ~= false then
+               box:Remove()
+            end
+         end)
+         obj:GetPropertyChangedSignal("Parent"):Connect(function()
+            if obj.Parent == nil and ESP.AutoRemove ~= false then
+               box:Remove()
+            end
+         end)
+
+         local hum = obj:FindFirstChildOfClass("Humanoid")
+         if hum then
+            hum.Died:Connect(function()
+               if ESP.AutoRemove ~= false then
+                  box:Remove()
+               end
+            end)
+         end
+
+         return box
+      end
+
+      local function CharAdded(char)
+         local p = plrs:GetPlayerFromCharacter(char)
+         if not char:FindFirstChild("HumanoidRootPart") then
+            local ev
+            ev = char.ChildAdded:Connect(function(c)
+               if c.Name == "HumanoidRootPart" then
+                  ev:Disconnect()
+                  ESP:Add(char, {
+                     Name = p.Name,
+                     Player = p,
+                     PrimaryPart = c
+                  })
+               end
+            end)
+         else
+            ESP:Add(char, {
+               Name = p.Name,
+               Player = p,
+               PrimaryPart = char.HumanoidRootPart
+            })
+         end
+      end
+      local function PlayerAdded(p)
+         p.CharacterAdded:Connect(CharAdded)
+         if p.Character then
+            coroutine.wrap(CharAdded)(p.Character)
+         end
+      end
+      plrs.PlayerAdded:Connect(PlayerAdded)
+      for i,v in pairs(plrs:GetPlayers()) do
+         if v ~= plr then
+            PlayerAdded(v)
+         end
+      end
+
+      game:GetService("RunService").RenderStepped:Connect(function()
+         cam = workspace.CurrentCamera
+         for i,v in (ESP.Enabled and pairs or ipairs)(ESP.Objects) do
+            if v.Update then
+               local s,e = pcall(v.Update, v)
+               if not s then warn("[EU]", e, v.Object:GetFullName()) end
+            end
+         end
+      end)
+
+
+      if _G.WRDESPEnabled == nil then _G.WRDESPEnabled = true end
+      if _G.WRDESPBoxes == nil then _G.WRDESPBoxes = true end
+      if _G.WRDESPTeamColors == nil then _G.WRDESPTeamColors = true end
+      if _G.WRDESPTracers == nil then _G.WRDESPTracers = false end
+      if _G.WRDESPNames == nil then _G.WRDESPNames = true end
+
+
+      while wait(.1) do
+         ESP:Toggle(_G.WRDESPEnabled or false)
+         ESP.Boxes = _G.WRDESPBoxes or false
+         ESP.TeamColors = _G.WRDESPTeamColors or false
+         ESP.Tracers = _G.WRDESPTracers or false
+         ESP.Names = _G.WRDESPNames or false
+      end
+
+      _G.WRDESPLoaded = true
+   end
+end
+})
+
+--?덈줈?댁갹?앹꽦(媛쒕컻?꾧뎄)
+local MiscTap = Window:CreateTab("기타", nil)
+local Section = MiscTap:CreateSection("기타 기능")
+
+
+--bring
+local Button = MiscTap:CreateButton({
+   Name = "모든플레이어 자신에게 텔포 (자신에게만 보임)",
+   Callback = function()
+      local localPlayer = game.Players.LocalPlayer
+         for _, otherPlayer in ipairs(game.Players:GetPlayers()) do
+         otherPlayer.Character.HumanoidRootPart.CFrame = localPlayer.Character.HumanoidRootPart.CFrame
+      end
+   end,
+})
+
+local Button = MiscTap:CreateButton({
+   Name = "모든 아이템 얻기",
+   Callback = function()
+      for i, v in pairs(game['Players']:GetChildren()) do
+         wait();
+         for i, b in pairs(v['Backpack']:GetChildren()) do
+               b['Parent'] = game['Players']['LocalPlayer']['Backpack'];
+         end
+      end
+   end,
+})
+
+
+--Re Join 湲곕뒫 踰꾪듉 ?앹꽦
+local Button = MiscTap:CreateButton({
+   Name = "ReJoin",
+   Callback = function()
+   local TeleportService = game:GetService("TeleportService")
+   local Players = game:GetService("Players")
+   local LocalPlayer = Players.LocalPlayer
+
+   local Rejoin = coroutine.create(function()
+      local Success, ErrorMessage = pcall(function()
+         TeleportService:Teleport(game.PlaceId, LocalPlayer)
+      end)
+
+      if ErrorMessage and not Success then
+         warn(ErrorMessage)
+      end
+   end)
+
+   coroutine.resume(Rejoin)
+end,
+})
+
+--二쎄린 踰꾪듉
+local Button = MiscTap:CreateButton({
+   Name = "개릭터 리셋하기",
+   Callback = function()
+   game.Players.LocalPlayer.Character.Humanoid.Health = 0
+   end,
+})
+
+local Section = MiscTap:CreateSection("기타 스크립트")
+--?대뱶誘쇱뒪??
+local Button = MiscTap:CreateButton({
+   Name = "Infinite Yield FE v6",
+   Callback = function()
+      loadstring(game:HttpGet("https://raw.githubusercontent.com/edgeiy/infiniteyield/master/source"))()
+   end,
+})
+
+--?덈줈??李??앹꽦
+local KillTab = Window:CreateTab("ACS, CE엔진 및 부대 테러 기능", nil)
+local Section = KillTab:CreateSection("ACS 엔진")
+
+--ACS ?ы궗
+local Button = KillTab:CreateButton({
+   Name = "ACS 1.9.5 엔진 올킬",
+   Callback = function()
+      if game.ReplicatedStorage:FindFirstChild("ACS_Engine") then
+         for _,player in pairs(game.Players:GetPlayers()) do
+            if player ~= game.Players.LocalPlayer then
+               game.ReplicatedStorage["ACS_Engine"].Eventos.Damage:FireServer(player.Character.Humanoid, 100, 100, 0)
+            end
+         end
+      else
+      end
+   end,
+})
+
+--珥앹냼由??뚮윭
+local Button = KillTab:CreateButton({
+   Name = "ACS엔진 총소리 테러",
+   Callback = function()
+   while task.wait() do
+
+      for _, player in next, game.Players:GetPlayers() do
+         game:GetService('ReplicatedStorage')['ACS_Engine'].Events.Whizz:FireServer(player)
+      end
+   end
+end,
+})
+
+
+local Section = KillTab:CreateSection("Carbon 엔진 체크")
+local damageEvent  -- ?꾩뿭 蹂?섎줈 ?좎뼵
+
+-- CE ?ъ삱 寃쎈줈 泥댄겕
+local Button1 = KillTab:CreateButton({
+   Name = "Carbon 카본 이벤트 경로 체크",
+   Callback = function()
+      if game.ReplicatedStorage:FindFirstChild("CarbonResource") then
+            game.Players.LocalPlayer.Character.Humanoid.Health = 0
+            while task.wait(0.1) do
+               damageEvent = game.ReplicatedStorage.CarbonResource.Events:FindFirstChild("DamageEvent")
+               if damageEvent then
+                  break  -- damageEvent媛 ?ㅼ젙?섏뿀?쇰?濡?諛섎났 醫낅즺
+               end
+            end
+      else
+      end
+   end,
+})
+
+--CE?붿쭊 湲곕뒫
+local Section = KillTab:CreateSection("Carbon 엔진 (Carbon 엔진 경로 체크 필수)")
+-- Carbon?붿쭊 ?ъ삱 踰꾪듉
+local Button2 = KillTab:CreateButton({
+   Name = "Carbon 엔진 올킬",
+   Callback = function()
+      if game.ReplicatedStorage:FindFirstChild("CarbonResource") then
+            if damageEvent then
+               for _, player in pairs(game.Players:GetPlayers()) do
+                  if player ~= game.Players.LocalPlayer then
+                        damageEvent:FireServer(player.Character.Humanoid, 100, "Head", {'nil', 'Auth', 'nil', 'nil'})
+                  end
+               end
+            else
+            end
+      else
+      end
+   end,
+})
+
+
+--?대쫫??
+local Input = KillTab:CreateInput({
+   Name = "Carbon 닉네임 킬",
+   PlaceholderText = "닉네임",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(playerNameToKill)
+      if game.ReplicatedStorage:FindFirstChild("CarbonResource") then
+         if damageEvent then
+               for _, player in pairs(game.Players:GetPlayers()) do
+                  if player ~= game.Players.LocalPlayer and string.find(player.Name:lower(), playerNameToKill:lower()) then
+                     damageEvent:FireServer(player.Character.Humanoid, 100, "Head", {'nil', 'Auth', 'nil', 'nil'})
+                     break -- ?뚮젅?댁뼱瑜?李얠븯?쇰?濡?猷⑦봽 醫낅즺
+                  end
+               end
+         else
+         end
+      else
+      end
+   end,
+})
+
+--?대┃??
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+
+local killMode = false
+
+local Toggle = KillTab:CreateToggle({
+   Name = "클릭 킬",
+   Default = false,
+   Callback = function(value)
+      killMode = value
+   end
+})
+
+local function onPlayerClick(player)
+   if damageEvent then
+      if player ~= Players.LocalPlayer then
+            damageEvent:FireServer(player.Character.Humanoid, 100, "Head", {'nil', 'Auth', 'nil', 'nil'})
+      end
+   else
+      print("Carbon?붿쭊???대깽??寃쎈줈瑜??????놁뒿?덈떎. Carbon?붿쭊 ?대깽??寃쎈줈泥댄겕瑜??꾨Ⅸ ???ㅽ뻾?댁＜?몄슂. -[ VIP ] DxG SCRIPT HUB")
+   end
+end
+
+local function onMouseClick(target)
+   local player = Players:GetPlayerFromCharacter(target.Parent)
+   if player then
+      onPlayerClick(player)
+   end
+end
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+   if killMode and input.UserInputType == Enum.UserInputType.MouseButton1 and not gameProcessed then
+      local mouse = Players.LocalPlayer:GetMouse()
+      local target = mouse.Target
+      if target and target.Parent then
+            onMouseClick(target)
+      end
+   end
+end)
+
+
+local Section = KillTab:CreateSection("기타 부대 테러 기능")
+--?섍컩?숈궗 ?ㅽ겕
+local Button = KillTab:CreateButton({
+   Name = "수갑 낙사 스크립트 (게임 내 수갑 필수, 작동 안될수도 있음)",
+   Callback = function(tnrkq)
+      loadstring(game:HttpGet('https://github.com/BLGO36/DxG-HUB-V1.0/raw/main/%EC%88%98%EA%B0%91%EB%82%99%EC%82%AC%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8'))()
+      wait(3)
+      game.Players.LocalPlayer.Character.Humanoid.Health = 0
+   end,
+})
+
+--諛⑹넚湲곕뒫
+local bang = Window:CreateTab("방송 기능", nil)
+
+local Section = bang:CreateSection("기능")
+local Input = bang:CreateInput({
+   Name = "닉네임 및 아바타 변경",
+   PlaceholderText = "닉네임",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(N)
+      local new_name = N
+      local new_id = 00103
+      local clear_avatar = true
+      local flush_body_colors = false
+      local rename_instances = false
+      local change_id = true
+      local deep_scan = true
+      local filter_httpget = {
+         enabled = false,
+         result = true,
+         request = true
+      }
+
+
+      local Players = assert(assert(game, "game missing?"):FindService("Players") or game:GetService("Players"), "Players missing?")
+      local LocalPlayer = assert(Players.LocalPlayer, "LocalPlayer missing?")
+      local CoreGui = game:FindService("CoreGui") or game:GetService("CoreGui")
+      local PlayerGui = assert(LocalPlayer:FindFirstChild("PlayerGui"), "PlayerGui mising?")
+      local RunService = assert(game:FindService("RunService") or game:GetService("RunService"), "RunService missing?")
+      local replaces_str = {
+         Players.LocalPlayer.Name
+      }
+      local replaces_num = {
+         tostring(Players.LocalPlayer.UserId)
+      }
+      new_name, new_id = tostring(new_name), tostring(new_id)
+      local function casepatt(pattern)
+         return string.gsub(pattern, "(%%?)(.)", function(percent, letter)
+            if percent ~= "" or not string.match(letter, "%a") then
+                  return percent .. letter
+            else
+                  return string.format("[%s%s]", string.lower(letter), string.upper(letter))
+            end
+         end)
+      end
+      function replace(item, fast)
+         for replacewith, data in pairs({
+            [new_name] = replaces_str,
+            [new_id] = replaces_num
+         }) do
+            if not fast then
+                  RunService.RenderStepped:Wait()
+            end
+            for _, v in pairs(data) do
+                  if not fast then
+                     RunService.RenderStepped:Wait()
+                  end
+                  for _, t in pairs({
+                     "Text",
+                     "Message",
+                     "ToolTip",
+                     "Value"
+                  }) do
+                     pcall(function()
+                        if string.find(item[t], v, nil, true) then
+                              item[t] = string.gsub(item[t], v, replacewith)
+                        elseif string.find(item[t], string.lower(v), nil, true) then
+                              item[t] = string.gsub(item[v], string.lower(v), string.lower(replacewith))
+                        elseif string.find(item[t], string.upper(v), nil, true) then
+                              item[t] = string.gsub(item[v], string.upper(v), string.upper(replacewith))
+                        elseif string.find(string.lower(item[t]), string.lower(v), nil, true) then
+                              item[t] = string.gsub(item[v], casepatt(v), replacewith)
+                        end
+                     end)
+                     if not fast then
+                        RunService.RenderStepped:Wait()
+                     end
+                  end
+                  if not fast then
+                     RunService.RenderStepped:Wait()
+                  end
+                  if rename_instances then
+                     pcall(function()
+                        if string.find(item.Name, v, nil, true) then
+                              item.Name = string.gsub(item.Name, v, replacewith)
+                        elseif string.find(item.Name, string.lower(v), nil, true) then
+                              item.Name = string.gsub(item.Name, string.lower(v), string.lower(replacewith))
+                        elseif string.find(item.Name, string.upper(v), nil, true) then
+                              item.Name = string.gsub(item.Name, string.lower(v), string.upper(replacewith))
+                        elseif string.find(string.lower(item.Name), string.lower(v), nil, true) then
+                              item.Name = string.gsub(item.Name, casepatt(v), replacewith)
+                        end
+                     end)
+                  end
+            end
+         end
+      end
+      shared.rep = replace
+      local function scan_and_replace(fast)
+         local scan_que = {
+            CoreGui:GetDescendants(),
+            PlayerGui:GetDescendants(),
+            workspace:GetDescendants()
+         }
+         local last_break = 0
+         for _, items in pairs(scan_que) do
+            if not fast then
+                  RunService.RenderStepped:Wait()
+            end
+            for _, gui in pairs(assert(type(items) == "table" and items, "scan_que does not hold a table")) do
+                  last_break = 1 + last_break
+                  if last_break >= 6000 then
+                     RunService.RenderStepped:Wait()
+                     last_break = 0
+                  end
+                  if not fast then
+                     RunService.RenderStepped:Wait()
+                  end
+                  replace(gui, fast)
+            end
+         end
+         for _, obj in pairs(workspace:GetDescendants()) do
+            if not fast then
+                  RunService.RenderStepped:Wait()
+            end
+            replace(obj)
+         end
+      end
+      function fixchar(Character)
+         if not Character then
+            return 
+         end
+         wait(0.2)
+         RunService.RenderStepped:Wait()
+         if rename_instances then
+            Character.Name = new_name
+         end
+         if clear_avatar then
+            Players.LocalPlayer:ClearCharacterAppearance()
+         end
+         wait(0.1)
+         if flush_body_colors then
+            local bc = Character:FindFirstChildOfClass("BodyColors")
+            if bc then
+                  for _, c in pairs({
+                     "HeadColor",
+                     "LeftArmColor",
+                     "LeftLegColor",
+                     "RightArmColor",
+                     "RightLegColor",
+                     "TorsoColor"
+                  }) do
+                     bc[c] = (typeof(bc[c]) == "BrickColor" and BrickColor.Random()) or bc[c]
+                  end
+            else
+                  local h = Character:FindFirstChildOfClass("Humanoid")
+                  if h then
+                     for _, limb in pairs(Character:GetChildren()) do
+                        if limb:IsA("BasePart") and pcall(h.GetLimb, h, limb) then
+                              limb.BrickColor = BrickColor.Random()
+                        end
+                     end
+                  end
+            end
+         end
+      end
+      fixchar(Players.LocalPlayer.Character)
+      Players.LocalPlayer.CharacterAppearanceLoaded:Connect(fixchar)
+      Players.LocalPlayer.CharacterAdded:Connect(fixchar)
+      if deep_scan then
+         game.ItemChanged:Connect(function(obj, property)
+            if not rename_instances and "Name" == property then
+                  return 
+            end
+            local s, v = pcall(function()
+                  return obj[property]
+            end)
+            if s then
+                  if "string" == type(v) then
+                     for _, c in pairs(replaces_str) do
+                        RunService.RenderStepped:Wait()
+                        if string.find(obj[property], c, nil, true) then
+                              obj[property] = string.gsub(tostring(obj[property] or v), c, new_name)
+                        elseif string.find(obj[property], string.lower(c)) then
+                              obj[property] = string.gsub(tostring(obj[property] or v), string.lower(c), string.lower(new_name))
+                        elseif string.find(obj[property], string.upper(c), nil, true) then
+                              obj[property] = string.gsub(tostring(obj[property] or v), string.upper(c), string.upper(new_name))
+                        elseif string.find(string.upper(obj[property]), string.upper(c), nil, true) then
+                              obj[property] = string.gsub(tostring(obj[property] or v), casepatt(c), new_name)
+                        end
+                     end
+                     RunService.RenderStepped:Wait()
+                     for _, c in pairs(replaces_num) do
+                        RunService.RenderStepped:Wait()
+                        if string.find(obj[property], new_id) then
+                              obj[property] = string.gsub(tostring(obj[property] or v), c, new_id)
+                        end
+                     end
+                  elseif "number" == type(v) then
+                     v = tostring(obj[property] or v)
+                     for _, c in pairs(replaces_num) do
+                        RunService.RenderStepped:Wait()
+                        if string.find(v, c) then
+                              obj[property] = tonumber(tonumber(string.gsub(v, c, new_id) or obj[property]) or obj[property])
+                        end
+                     end
+                  end
+            end
+         end)
+         CoreGui.DescendantAdded:Connect(replace)
+         PlayerGui.DescendantAdded:Connect(replace)
+      end
+      local function filterstr(s)
+         for _, data in pairs({
+            [new_name] = replaces_str,
+            [new_id] = replaces_num
+         }) do
+            for c, v in pairs(data) do
+                  if string.find(s, v, nil, true) then
+                     s = string.gsub(s, v, c)
+                  elseif string.find(s, string.lower(v), nil, true) then
+                     s = string.gsub(s, string.lower(v), string.lower(c))
+                  elseif string.find(s, string.upper(v), nil, true) then
+                     s = string.gsub(s, string.upper(v), string.upper(c))
+                  elseif string.find(string.upper(s), string.upper(v), nil, true) then
+                     s = string.gsub(s, casepatt(v), c)
+                  end
+            end
+         end
+         return s
+      end
+      if filter_httpget.enabled and type(hookfunc or hookfunction or detour_function) == "function" then
+         local hget
+         hget = assert(hookfunction or hookfunc or detour_function, "Hook function required for filter_httpget")(assert(game.HttpGet, "HttpGet required for filter_httpget"), function(shelf, u, ...)
+            if filter_httpget.request then
+                  local x, e = pcall(filterstr, u)
+                  if x and e then
+                     u = e
+                  end
+            end
+            if filter_httpget.result then
+                  local result = hget(shelf, u, ...)
+                  local x, e = pcall(filterstr, result)
+                  if x and e then
+                     return e
+                  end
+            end
+            return hget(shelf, u, ...)
+         end)
+      end
+      scan_and_replace(true)
+      while wait(1) do
+         if rename_instances then
+            Players.LocalPlayer.Name = new_name
+            if Players.LocalPlayer.Character then
+                  Players.LocalPlayer.Character.Name = new_name
+            end
+         end
+         if change_id then
+            Players.LocalPlayer.UserId = tonumber(tonumber(new_id or 1) or 1)
+         end
+         scan_and_replace()
+      end
+         end
+      })
+
+--vip
+local vip = Window:CreateTab("[ VIP ] 기능", nil)
+      --CE?붿쭊
+local Section = vip:CreateSection("CE엔진 체크")
+local ExplosiveEvent
+
+local Button1 = vip:CreateButton({
+   Name = "Carbon엔진 이벤트 경로 체크",
+      Callback = function()
+      if game.ReplicatedStorage:FindFirstChild("CarbonResource") then
+         game.Players.LocalPlayer.Character.Humanoid.Health = 0
+         while task.wait(0.1) do
+            ExplosiveEvent = game.ReplicatedStorage.CarbonResource.Events:FindFirstChild("ExplosiveEvent")
+               if ExplosiveEvent then
+                  break  -- ExplosiveEvent媛 ?ㅼ젙?섏뿀?쇰?濡?諛섎났 醫낅즺
+               end
+         end
+      else
+      end
+   end,
+})
+
+local Section = vip:CreateSection("Carbon 엔진 기능 (경로 체크 필수)")
+-- Carbon?붿쭊 紐⑤뱺?뚮젅?댁뼱??컻 踰꾪듉
+local Button2 = vip:CreateButton({
+   Name = "모든 플레이어 폭발 (무적무시)",
+   Callback = function()
+      if game.ReplicatedStorage:FindFirstChild("CarbonResource") then
+            if ExplosiveEvent then
+               for _, player in pairs(game.Players:GetPlayers()) do
+                  if player ~= game.Players.LocalPlayer then
+                     local char = player.Character
+                     ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 500000, 10, 120, nil, nil, nil, nil, nil, nil,nil, "Auth")
+                  end
+               end
+            else
+            end
+      else
+      end
+   end,
+})
+
+--?대쫫??컻
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Input = vip:CreateInput({
+   Name = "플레이어 폭발 (무적 무시)",
+   PlaceholderText = "플레이어 이름",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(playerName)
+      if ReplicatedStorage:FindFirstChild("CarbonResource") then
+         if ExplosiveEvent then
+            local carbonResourceEvents = ReplicatedStorage.CarbonResource.Events:GetChildren()
+            local eventToFire = ExplosiveEvent
+            local foundPlayers = {}
+            for _, player in pairs(Players:GetPlayers()) do
+               if player ~= Players.LocalPlayer and string.find(player.Name:lower(), playerName:lower(), 1, true) then
+                  table.insert(foundPlayers, player)
+               end
+            end
+            for _, foundPlayer in ipairs(foundPlayers) do
+               local char = foundPlayer.Character
+               if char then
+                  eventToFire:FireServer("Nil", char.HumanoidRootPart.Position, 500000, 10, 120, nil, nil, nil, nil, nil, nil, nil, "Auth")
+               end
+            end
+
+            if #foundPlayers == 0 then
+            end
+            else
+            end
+      else
+      end
+   end,
+})
+
+
+--?대┃??컻
+local isExplosionEnabled = false -- 珥덇린 ?곹깭??爰쇱쭊 ?곹깭濡??ㅼ젙
+local player = game.Players.LocalPlayer
+local mouse = player:GetMouse()
+
+local Button = vip:CreateToggle({
+   Name = "클릭 폭발 (무적 무시)",
+   Callback = function()
+      isExplosionEnabled = not isExplosionEnabled -- ?좉? ?곹깭 蹂寃?
+
+      if isExplosionEnabled then
+            mouse.Button1Down:Connect(function()
+               if isExplosionEnabled then
+                  if game.ReplicatedStorage:FindFirstChild("CarbonResource") then
+                     if ExplosiveEvent then
+                        local pos = mouse.Hit.p
+                        for _, player in pairs(game.Players:GetPlayers()) do
+                           if player ~= game.Players.LocalPlayer then
+                              ExplosiveEvent:FireServer("Nil", pos, 500000, 10, 120, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                           end
+                        end
+                     else
+                     end
+                  else
+                  end
+               end
+            end)
+      else
+      end
+   end,
+})
+
+--?곗냽??컻
+local CEEP = false
+
+local Toggle = vip:CreateToggle({
+   Name = "모든 플레이어 연속 폭발",
+   CurrentValue = false,
+   Flag = "Toggle",
+   Callback = function(Value)
+      CEEP = Value  -- ?좉? ?곹깭???곕씪 CEEP 媛믪쓣 ?ㅼ젙
+      if CEEP then
+            spawn(function()  -- ?덈줈???ㅻ젅?쒖뿉??猷⑦봽 ?ㅽ뻾
+               while CEEP do
+                  if game.ReplicatedStorage:FindFirstChild("CarbonResource") then
+                        if ExplosiveEvent then
+                           for _, player in pairs(game.Players:GetPlayers()) do
+                              if player ~= game.Players.LocalPlayer then
+                                    local char = player.Character
+                                    if char and char:FindFirstChild("HumanoidRootPart") then
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 500000, 120, 120, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                    end
+                              end
+                           end
+                        else
+                        end
+                  else
+                  end
+                  wait(0.1)  -- 1珥?媛꾧꺽?쇰줈 猷⑦봽 ?ㅽ뻾
+               end
+            end)
+      end
+   end,
+})
+
+local function stopToggle()
+   CEEP = false
+end
+
+--???좊컻
+local lack = false
+
+local Toggle = vip:CreateToggle({
+   Name = "서버 폭발",
+   CurrentValue = false,
+   Flag = "Toggle",
+   Callback = function(Value)
+      lack = Value  -- ?좉? ?곹깭???곕씪 CEEP 媛믪쓣 ?ㅼ젙
+      if lack then
+            spawn(function()  -- ?덈줈???ㅻ젅?쒖뿉??猷⑦봽 ?ㅽ뻾
+               while lack do
+                  if game.ReplicatedStorage:FindFirstChild("CarbonResource") then
+                        if ExplosiveEvent then
+                           for _, player in pairs(game.Players:GetPlayers()) do
+                              if player ~= game.Players.LocalPlayer then
+                                    local char = player.Character
+                                    if char and char:FindFirstChild("HumanoidRootPart") then
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 0, 0, 0, nil, nil, nil, nil, nil, nil, nil, "Auth")
+                                    end
+                              end
+                           end
+                        else
+                        end
+                  else
+                  end
+                  wait(0.1)  -- 1珥?媛꾧꺽?쇰줈 猷⑦봽 ?ㅽ뻾
+               end
+            end)
+      end
+   end,
+})
+
+local function stopToggle()
+   lack = false
+end
+
+local Section = vip:CreateSection("ACS 2.0.1 엔진 기능")
+--?ы궗
+local Button1 = vip:CreateButton({
+   Name = "ACS 2.0.1 올킬",
+      Callback = function()
+         function getAcsGun()
+            local gun = game:FindFirstChild("ACS_Settings", true).Parent
+            return gun
+         end
+         
+         local gun = getAcsGun()
+         local module = require(gun.ACS_Settings)
+         local gd = game:GetService("ReplicatedStorage").ACS_Engine.Events.AcessId:InvokeServer(game:GetService("Players").LocalPlayer.UserId)
+         local ud = game:GetService("Players").LocalPlayer.UserId
+         local Players = game:GetService("Players")
+         
+         -- 紐⑤뱺 ?뚮젅?댁뼱瑜?諛섎났
+         for _, player in ipairs(Players:GetPlayers()) do
+            local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+            if humanoid then
+               game:GetService("ReplicatedStorage").ACS_Engine.Events.Damage:InvokeServer(gun, humanoid, 1, 2, module, {
+                  ["SpreadRM"] = 1,
+                  ["RecoilPowerStepAmount"] = 1,
+                  ["Zoom2Value"] = 60,
+                  ["MaxSpread"] = 1,
+                  ["MinRecoilPower"] = 1,
+                  ["DamageMod"] = 1,
+                  ["gunRecoilMod"] = {
+                     ["RecoilRight"] = 1,
+                     ["RecoilUp"] = 1,
+                     ["RecoilTilt"] = 1,
+                     ["RecoilLeft"] = 1
+                  },
+                  ["MaxRecoilPower"] = 1,
+                  ["AimInaccuracyStepAmount"] = 1,
+                  ["WalkMult"] = 1,
+                  ["AimRM"] = 1,
+                  ["minDamageMod"] = 1,
+                  ["adsTime"] = 1,
+                  ["ZoomValue"] = 60,
+                  ["MinSpread"] = 1,
+                  ["AimInaccuracyDecrease"] = 1,
+                  ["camRecoilMod"] = {
+                     ["RecoilRight"] = 1,
+                     ["RecoilTilt"] = 1,
+                     ["RecoilUp"] = 1,
+                     ["RecoilLeft"] = 1
+                  },
+                  ["MuzzleVelocity"] = 1
+               }, nil, nil, gd.."-"..tostring(ud))
+            end
+         end
+      end,
+   })
+   
+   --?뱀젙?뚮젅?댁뼱 ??
+   -- 湲곗〈??getAcsGun ?⑥닔? 蹂???좎뼵 ?좎?
+
+local Input = vip:CreateInput({
+Name = "ACS 2.0.1 닉네임 킬",
+PlaceholderText = "닉네임",
+RemoveTextAfterFocusLost = false,
+Callback = function(playerName)
+   function getAcsGun()
+      local gun = game:FindFirstChild("ACS_Settings", true).Parent
+      return gun
+   end
+   
+   local gun = getAcsGun()
+   local module = require(gun.ACS_Settings)
+   local gd = game:GetService("ReplicatedStorage").ACS_Engine.Events.AcessId:InvokeServer(game:GetService("Players").LocalPlayer.UserId)
+   local ud = game:GetService("Players").LocalPlayer.UserId
+   local Players = game:GetService("Players")
+   
+   -- ?낅젰諛쏆? ?뚮젅?댁뼱 ?대쫫?쇰줈 ?뚮젅?댁뼱瑜?李얜뒗 ?⑥닔
+   local function findPlayerByName(name)
+      for _, player in ipairs(Players:GetPlayers()) do
+            if player.Name == name then
+               return player
+            end
+      end
+      return nil
+   end
+      local targetPlayer = findPlayerByName(playerName)
+      if targetPlayer then
+         local humanoid = targetPlayer.Character and targetPlayer.Character:FindFirstChildOfClass("Humanoid")
+         if humanoid then
+            game:GetService("ReplicatedStorage").ACS_Engine.Events.Damage:InvokeServer(gun, humanoid, 1, 2, module, {
+                  ["SpreadRM"] = 1,
+                  ["RecoilPowerStepAmount"] = 1,
+                  ["Zoom2Value"] = 60,
+                  ["MaxSpread"] = 1,
+                  ["MinRecoilPower"] = 1,
+                  ["DamageMod"] = 1,
+                  ["gunRecoilMod"] = {
+                     ["RecoilRight"] = 1,
+                     ["RecoilUp"] = 1,
+                     ["RecoilTilt"] = 1,
+                     ["RecoilLeft"] = 1
+                  },
+                  ["MaxRecoilPower"] = 1,
+                  ["AimInaccuracyStepAmount"] = 1,
+                  ["WalkMult"] = 1,
+                  ["AimRM"] = 1,
+                  ["minDamageMod"] = 1,
+                  ["adsTime"] = 1,
+                  ["ZoomValue"] = 60,
+                  ["MinSpread"] = 1,
+                  ["AimInaccuracyDecrease"] = 1,
+                  ["camRecoilMod"] = {
+                     ["RecoilRight"] = 1,
+                     ["RecoilTilt"] = 1,
+                     ["RecoilUp"] = 1,
+                     ["RecoilLeft"] = 1
+                  },
+                  ["MuzzleVelocity"] = 1
+            }, nil, nil, gd.."-"..tostring(ud))
+         end
+      else
+      end
+end,
+})
+
+--?대┃ ??
+local Clickedkill = false
+
+-- ?좉? 踰꾪듉???앹꽦?섏뿬 Clickedkill 媛믪쓣 蹂寃?
+local Toggle = vip:CreateToggle({
+Name = "ACS 2.0.1 클릭 킬",
+Default = false,
+Callback = function(value)
+         Clickedkill = value
+         -- ACS 珥앷린 ?ㅼ젙??媛?몄삤???⑥닔
+   function getAcsGun()
+      local gun = game:FindFirstChild("ACS_Settings", true).Parent
+      return gun
+   end
+
+   -- ?꾩슂??紐⑤뱢怨??뚮젅?댁뼱 ?뺣낫 媛?몄삤湲?
+   local gun = getAcsGun()
+   local module = require(gun.ACS_Settings)
+   local gd = game:GetService("ReplicatedStorage").ACS_Engine.Events.AcessId:InvokeServer(game:GetService("Players").LocalPlayer.UserId)
+   local ud = game:GetService("Players").LocalPlayer.UserId
+
+   -- 濡쒖뺄 ?뚮젅?댁뼱??留덉슦??媛?몄삤湲?
+   local player = game:GetService("Players").LocalPlayer
+   local mouse = player:GetMouse()
+
+   -- 留덉슦???대┃ ?대깽???곌껐
+   mouse.Button1Down:Connect(function()
+      if Clickedkill then
+         -- 留덉슦?ㅺ? 媛由ы궎?????媛?몄삤湲?
+         local target = mouse.Target
+         if target and target.Parent:FindFirstChild("Humanoid") then
+               local clickedPlayer = target.Parent
+               local humanoid = clickedPlayer:FindFirstChild("Humanoid")
+
+               -- ?곕?吏 由щえ???대깽???몄텧
+               game:GetService("ReplicatedStorage").ACS_Engine.Events.Damage:InvokeServer(gun, humanoid, 1, 2, module, {
+                  ["SpreadRM"] = 1,
+                  ["RecoilPowerStepAmount"] = 1,
+                  ["Zoom2Value"] = 60,
+                  ["MaxSpread"] = 1,
+                  ["MinRecoilPower"] = 1,
+                  ["DamageMod"] = 1,
+                  ["gunRecoilMod"] = {
+                     ["RecoilRight"] = 1,
+                     ["RecoilUp"] = 1,
+                     ["RecoilTilt"] = 1,
+                     ["RecoilLeft"] = 1
+                  },
+                  ["MaxRecoilPower"] = 1,
+                  ["AimInaccuracyStepAmount"] = 1,
+                  ["WalkMult"] = 1,
+                  ["AimRM"] = 1,
+                  ["minDamageMod"] = 1,
+                  ["adsTime"] = 1,
+                  ["ZoomValue"] = 60,
+                  ["MinSpread"] = 1,
+                  ["AimInaccuracyDecrease"] = 1,
+                  ["camRecoilMod"] = {
+                     ["RecoilRight"] = 1,
+                     ["RecoilTilt"] = 1,
+                     ["RecoilUp"] = 1,
+                     ["RecoilLeft"] = 1
+                  },
+                  ["MuzzleVelocity"] = 1
+               }, nil, nil, gd.."-"..tostring(ud))
+         end
+      end
+   end)
+end
+})
+
+--?쒕쾭??컻
+local Button1 = vip:CreateButton({
+   Name = "자신의 위치에 블럭 설치(크기조절 X)",
+      Callback = function()
+         local target = game:GetService('Players').LocalPlayer
+         --// CFrame
+         local cFrame = CFrame.new(0,0,0)
+         --// Size
+         local Size = {
+            X = 10,
+            Y = 10,
+            Z = 10
+         }
+         --// Build
+         for _,v in next, game.ReplicatedStorage:GetDescendants() do
+            if v.Name == 'Breach' and v:IsA('RemoteFunction') then
+               v:InvokeServer(3,{Fortified={},Destroyable=workspace},CFrame.new(),CFrame.new(),{CFrame=target.Character.HumanoidRootPart.CFrame*cFrame,Size=Size})
+            end
+         end
+   end,
+})
+
+--?대┃釉붾윮
+local player = game:GetService("Players").LocalPlayer
+local mouse = player:GetMouse()
+local replicatedStorage = game:GetService("ReplicatedStorage")
+
+-- ?대┃???꾩튂瑜???ν븯??蹂??
+local clickPosition = nil
+local connection = nil
+
+-- CFrame
+local function getCFrameFromClick()
+   if clickPosition then
+      return CFrame.new(clickPosition)
+   else
+      return CFrame.new(0, 0, 0)
+   end
+end
+
+-- Size
+local Size = {
+   X = 3,
+   Y = 3,
+   Z = 3
+}
+
+-- ?대┃ ?대깽???몃뱾??
+local function onMouseClick()
+   clickPosition = mouse.Hit.p
+   for _, v in next, replicatedStorage:GetDescendants() do
+      if v.Name == "Breach" and v:IsA("RemoteFunction") then
+            v:InvokeServer(3, { Fortified = {}, Destroyable = workspace }, CFrame.new(), CFrame.new(), { CFrame = getCFrameFromClick(), Size = Size })
+      end
+   end
+end
+
+-- ?좉? 踰꾪듉 ?ㅼ젙
+local Button = vip:CreateToggle({
+   Name = "클릭한 위치에 블럭 설치 (크기조절 O)",
+   Callback = function(state)
+      if state then
+            -- ?좉???耳쒖?硫??대┃ ?대깽???곌껐
+            connection = mouse.Button1Down:Connect(onMouseClick)
+      else
+            -- ?좉???爰쇱?硫??대┃ ?대깽???댁젣
+            if connection then
+               connection:Disconnect()
+               connection = nil
+            end
+      end
+   end,
+})
+--X媛?議곗젙
+local Input = vip:CreateInput({
+   Name = "X 값",
+   PlaceholderText = "X값의 크기",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(Value)
+      Size.X = Value
+   end,
+})
+
+--Y媛?議곗젙
+local Input = vip:CreateInput({
+   Name = "Y 값",
+   PlaceholderText = "Y값의 크기",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(Value)
+      Size.Y = Value
+   end,
+})
+
+--Z媛?議곗젙
+local Input = vip:CreateInput({
+   Name = "Z 값",
+   PlaceholderText = "Z값의 크기",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(Value)
+      Size.Z = Value
+   end,
+})
+
+--?쒕쾭??컻
+local Button1 = vip:CreateButton({
+   Name = "모두 맵밖으로 내보내기",
+      Callback = function()
+         local target = game:GetService('Players').LocalPlayer -- localplayer as default
+         --// CFrame
+         local cFrame = CFrame.new(0,0,0)
+         --// Size
+         local Size = {
+            X = 1000000,
+            Y = 1000000,
+            Z = 1000000
+         }
+         --// Build
+         for _,v in next, game.ReplicatedStorage:GetDescendants() do
+            if v.Name == 'Breach' and v:IsA('RemoteFunction') then
+               v:InvokeServer(3,{Fortified={},Destroyable=workspace},CFrame.new(),CFrame.new(),{CFrame=target.Character.HumanoidRootPart.CFrame*cFrame,Size=Size})
+            end
+         end
+   end,
+})
+
+local Section = vip:CreateSection("맵 복사")
+
+local Button2 = vip:CreateButton({
+   Name = "맵 복사하기",
+   Callback = function()
+      saveinstance()
+   end,
+})
+
+local Section = vip:CreateSection("한국 마인크래프트")
+local killngplayer
+
+local function FindPlayerByName(playerName)
+   for _, player in pairs(game.Players:GetPlayers()) do
+      if player.Name == playerName then
+            return player
+      end
+   end
+   return nil
+end
+
+local isKilling = false
+
+local Input = vip:CreateInput({
+   Name = "죽이고 싶은 플레이어 닉네임",
+   PlaceholderText = "죽이기",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(Value)
+      killngplayer = Value
+   end,
+})
+
+local Toggle = vip:CreateToggle({
+   Name = "죽이기",
+   CurrentValue = false,
+   Flag = "Toggle1",
+   Callback = function(Value)
+      isKilling = Value
+      if isKilling then
+            spawn(function()
+               local minecraftplayer = FindPlayerByName(killngplayer)
+               if minecraftplayer then
+                  repeat
+                        if game.Players.LocalPlayer.Character and minecraftplayer.Character then
+                           game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = minecraftplayer.Character.HumanoidRootPart.CFrame
+                           game:GetService("ReplicatedStorage"):WaitForChild("GameRemotes"):WaitForChild("Attack"):InvokeServer(workspace:WaitForChild(minecraftplayer.Name))
+                        end
+                        wait(0.1)
+                  until minecraftplayer.Character.Humanoid.Health <= 0 or not isKilling
+
+                  -- ?щ쭩 議곌굔???섎㈃ isKilling??false濡??ㅼ젙?섏뿬 ?좉???爰쇱쨳?덈떎.
+                  isKilling = false
+               end
+            end)
+      end
+   end,
+})
+
+local Section = vip:CreateSection("강력한 부대")
+   
+local Button2 = vip:CreateButton({
+   Name = "수갑 올킬 ( 아래의 수갑얻기를 실행후 사용 )",
+   Callback = function()
+      local Players = game:GetService("Players")
+      local localPlayer = Players.LocalPlayer
+      local char = localPlayer.Character or localPlayer.CharacterAdded:Wait()
+      local hrp = char:WaitForChild("HumanoidRootPart")
+
+      -- 濡쒖뺄 ?뚮젅?댁뼱???꾩튂瑜?留??꾨옒履쎌쑝濡?怨좎젙?섍린 ?꾪븳 猷⑦봽
+      task.spawn(function()
+         while task.wait(0.1) do
+            hrp.CFrame = CFrame.new(-160, -10, -180)
+         end
+      end)
+
+      -- 紐⑤뱺 ?뚮젅?댁뼱 猷⑦봽
+      for _, player in pairs(Players:GetPlayers()) do
+         -- 濡쒖뺄 ?뚮젅?댁뼱瑜??쒖쇅??紐⑤뱺 ?뚮젅?댁뼱?먭쾶 ?ㅽ뻾
+         if player ~= localPlayer then
+            -- ?뚮젅?댁뼱 ?↔린
+            game:GetService("Players").LocalPlayer.Character:FindFirstChild("\236\136\152\234\176\145").RemoteEvent:FireServer("Cuff", player.Character:FindFirstChild("Left Arm"))
+
+            -- ?좉퉸 ?湲?(?↔린 ?숈옉???꾨즺?섎룄濡?
+            task.wait(0.3)
+
+            -- ?뚮젅?댁뼱 ?볤린
+            game:GetService("Players").LocalPlayer.Character:FindFirstChild("\236\136\152\234\176\145").RemoteEvent:FireServer("UnCuff")
+         end
+      end
+   end,
+})
+
+local Button2 = vip:CreateButton({
+   Name = "수갑 얻기",
+   Callback = function()
+      for i, v in pairs(game['Players']:GetChildren()) do
+         wait();
+         for i, b in pairs(v['Backpack']:GetChildren()) do
+               if b.Name == "수갑" then
+                  b['Parent'] = game['Players']['LocalPlayer']['Backpack'];
+               end
+         end
+      end
+   end,
+})
+
+local Section = vip:CreateSection("태비부대")
+
+-- CE ?ъ삱 寃쎈줈 泥댄겕
+local Button1 = vip:CreateButton({
+Name = "Carbon엔진 이벤트 경로 체크",
+Callback = function()
+   if game.ReplicatedStorage:FindFirstChild("CarbonResource") then
+         game.Players.LocalPlayer.Character.Humanoid.Health = 0
+         while task.wait(0.1) do
+            damageEvent = game.ReplicatedStorage.CarbonResource.Events:FindFirstChild("DamageEvent")
+            if damageEvent then
+               break  -- damageEvent媛 ?ㅼ젙?섏뿀?쇰?濡?諛섎났 醫낅즺
+            end
+         end
+   else
+   end
+end,
+})
+
+-- Carbon?붿쭊 ?ъ삱 踰꾪듉
+local Button2 = vip:CreateButton({
+Name = "Carbon 엔진 올킬 (Carbon 엔진 이벤트 경로 체크 필수) ",
+Callback = function()
+   local players = game:GetService("Players") -- Players ?쒕퉬??媛?몄삤湲?
+
+   for _, player in ipairs(players:GetPlayers()) do -- 紐⑤뱺 ?뚮젅?댁뼱 諛섎났
+      local humanoid = player.Character and player.Character:FindFirstChild("Humanoid") -- ?뚮젅?댁뼱??Humanoid 媛앹껜 李얘린
+      if humanoid then
+         damageEvent:FireServer(humanoid, 100, "Head", {"nil", "ruX2TEWTq1", "nil", "nil"}) -- FireServer ?몄텧
+      end
+   end
+end,
+})
+
+local Button1 = vip:CreateButton({
+Name = "Carbon엔진 이벤트 경로 체크 (폭발)",
+   Callback = function()
+   if game.ReplicatedStorage:FindFirstChild("CarbonResource") then
+      game.Players.LocalPlayer.Character.Humanoid.Health = 0
+      while task.wait(0.1) do
+         ExplosiveEvent = game.ReplicatedStorage.CarbonResource.Events:FindFirstChild("ExplosiveEvent")
+            if ExplosiveEvent then
+               break  -- ExplosiveEvent媛 ?ㅼ젙?섏뿀?쇰?濡?諛섎났 醫낅즺
+            end
+      end
+   else
+   end
+end,
+})
+
+-- Carbon?붿쭊 紐⑤뱺?뚮젅?댁뼱??컻 踰꾪듉
+local Button2 = vip:CreateButton({
+Name = "모든 플레이어 폭발(무적 무시)",
+Callback = function()
+   if game.ReplicatedStorage:FindFirstChild("CarbonResource") then
+         if ExplosiveEvent then
+            for _, player in pairs(game.Players:GetPlayers()) do
+               if player ~= game.Players.LocalPlayer then
+                  local char = player.Character
+                  ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 500000, 10, 120, nil, nil, nil, nil, nil, nil,nil, "ruX2TEWTq1")
+               end
+            end
+         else
+         end
+   else
+   end
+end,
+})
+
+--?대쫫??컻
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Input = vip:CreateInput({
+   Name = "플레이어 폭발 (무적 무시)",
+   PlaceholderText = "플레이어 이름",
+   RemoveTextAfterFocusLost = false,
+   Callback = function(playerName)
+      if ReplicatedStorage:FindFirstChild("CarbonResource") then
+         if ExplosiveEvent then
+            local carbonResourceEvents = ReplicatedStorage.CarbonResource.Events:GetChildren()
+            local eventToFire = ExplosiveEvent
+            local foundPlayers = {}
+            for _, player in pairs(Players:GetPlayers()) do
+               if player ~= Players.LocalPlayer and string.find(player.Name:lower(), playerName:lower(), 1, true) then
+                  table.insert(foundPlayers, player)
+               end
+            end
+            for _, foundPlayer in ipairs(foundPlayers) do
+               local char = foundPlayer.Character
+               if char then
+                  eventToFire:FireServer("Nil", char.HumanoidRootPart.Position, 500000, 10, 120, nil, nil, nil, nil, nil, nil, nil, "ruX2TEWTq1")
+               end
+            end
+
+            if #foundPlayers == 0 then
+            end
+            else
+            end
+      else
+      end
+   end,
+})
+
+
+--?대┃??컻
+local isExplosionEnabled = false -- 珥덇린 ?곹깭??爰쇱쭊 ?곹깭濡??ㅼ젙
+local player = game.Players.LocalPlayer
+local mouse = player:GetMouse()
+
+local Button = vip:CreateToggle({
+   Name = "클릭 폭발 (무적 무시)",
+   Callback = function()
+      isExplosionEnabled = not isExplosionEnabled -- ?좉? ?곹깭 蹂寃?
+
+      if isExplosionEnabled then
+            mouse.Button1Down:Connect(function()
+               if isExplosionEnabled then
+                  if game.ReplicatedStorage:FindFirstChild("CarbonResource") then
+                     if ExplosiveEvent then
+                        local pos = mouse.Hit.p
+                        for _, player in pairs(game.Players:GetPlayers()) do
+                           if player ~= game.Players.LocalPlayer then
+                              ExplosiveEvent:FireServer("Nil", pos, 500000, 10, 120, nil, nil, nil, nil, nil, nil, nil, "ruX2TEWTq1")
+                           end
+                        end
+                     else
+                     end
+                  else
+                  end
+               end
+            end)
+      else
+      end
+   end,
+})
+
+--?곗냽??컻
+local CEEP = false
+
+local Toggle = vip:CreateToggle({
+   Name = "모든 플레이어 연속 폭발",
+   CurrentValue = false,
+   Flag = "Toggle",
+   Callback = function(Value)
+      CEEP = Value  -- ?좉? ?곹깭???곕씪 CEEP 媛믪쓣 ?ㅼ젙
+      if CEEP then
+            spawn(function()  -- ?덈줈???ㅻ젅?쒖뿉??猷⑦봽 ?ㅽ뻾
+               while CEEP do
+                  if game.ReplicatedStorage:FindFirstChild("CarbonResource") then
+                        if ExplosiveEvent then
+                           for _, player in pairs(game.Players:GetPlayers()) do
+                              if player ~= game.Players.LocalPlayer then
+                                    local char = player.Character
+                                    if char and char:FindFirstChild("HumanoidRootPart") then
+                                       ExplosiveEvent:FireServer("Nil", char.HumanoidRootPart.Position, 500000, 120, 120, nil, nil, nil, nil, nil, nil, nil, "ruX2TEWTq1")
+                                    end
+                              end
+                           end
+                        else
+                        end
+                  else
+                  end
+                  wait(0.1)  -- 1珥?媛꾧꺽?쇰줈 猷⑦봽 ?ㅽ뻾
+               end
+            end)
+      end
+   end,
+})
+
+local function stopToggle()
+   CEEP = false
+end
+
+local Button2 = vip:CreateButton({
+Name = "관통기 얻기",
+Callback = function()
+      -- 濡쒖뺄 ?ㅽ겕由쏀듃 (LocalScript)
+      local player = game.Players.LocalPlayer
+      local backpack = player:WaitForChild("Backpack")
+      local replicatedStorage = game:GetService("ReplicatedStorage")
+      local itemName = "관통기"  -- ReplicatedStorage???덈뒗 ?꾩씠???대쫫
+
+      -- ReplicatedStorage?먯꽌 ?꾩씠??李얘린
+      local item = replicatedStorage:FindFirstChild(itemName)
+
+      if item then
+         -- ?꾩씠?쒖쓣 諛깊뙥?쇰줈 蹂듭궗
+         local itemClone = item:Clone()
+         itemClone.Parent = backpack
+      else
+      end
+end,
+})
+
+local Section = vip:CreateSection("하늘산 부대")
+
+--?ы궗
+local Button1 = vip:CreateButton({
+   Name = "ACS 2.0.1 올킬",
+      Callback = function()
+         function getAcsGun()
+            local gun = game:FindFirstChild("ACS_Settings", true).Parent
+            return gun
+         end
+         
+         local gun = getAcsGun()
+         local module = require(gun.ACS_Settings)
+         local gd = game:GetService("ReplicatedStorage"):WaitForChild("ACS_Engine"):WaitForChild("Events"):WaitForChild("encrypted2436"):InvokeServer(game:GetService("Players").LocalPlayer.UserId)
+         local ud = game:GetService("Players").LocalPlayer.UserId
+         local Players = game:GetService("Players")
+         
+         -- 紐⑤뱺 ?뚮젅?댁뼱瑜?諛섎났
+         for _, player in ipairs(Players:GetPlayers()) do
+            local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+            if humanoid then
+               game:GetService("ReplicatedStorage"):WaitForChild("ACS_Engine"):WaitForChild("Events"):WaitForChild("encrypted6975"):InvokeServer(gun, humanoid, 1, 2, module, {
+                  ["SpreadRM"] = 1,
+                  ["RecoilPowerStepAmount"] = 1,
+                  ["Zoom2Value"] = 60,
+                  ["MaxSpread"] = 1,
+                  ["MinRecoilPower"] = 1,
+                  ["DamageMod"] = 1,
+                  ["gunRecoilMod"] = {
+                     ["RecoilRight"] = 1,
+                     ["RecoilUp"] = 1,
+                     ["RecoilTilt"] = 1,
+                     ["RecoilLeft"] = 1
+                  },
+                  ["MaxRecoilPower"] = 1,
+                  ["AimInaccuracyStepAmount"] = 1,
+                  ["WalkMult"] = 1,
+                  ["AimRM"] = 1,
+                  ["minDamageMod"] = 1,
+                  ["adsTime"] = 1,
+                  ["ZoomValue"] = 60,
+                  ["MinSpread"] = 1,
+                  ["AimInaccuracyDecrease"] = 1,
+                  ["camRecoilMod"] = {
+                     ["RecoilRight"] = 1,
+                     ["RecoilTilt"] = 1,
+                     ["RecoilUp"] = 1,
+                     ["RecoilLeft"] = 1
+                  },
+                  ["MuzzleVelocity"] = 1
+               }, nil, nil, gd.."-"..tostring(ud))
+            end
+         end
+      end,
+   })
+   
+   --?뱀젙?뚮젅?댁뼱 ??
+   -- 湲곗〈??getAcsGun ?⑥닔? 蹂???좎뼵 ?좎?
+
+local Input = vip:CreateInput({
+Name = "ACS 2.0.1 닉네임 킬",
+PlaceholderText = "닉네임",
+RemoveTextAfterFocusLost = false,
+Callback = function(playerName)
+   function getAcsGun()
+      local gun = game:FindFirstChild("ACS_Settings", true).Parent
+      return gun
+   end
+   
+   local gun = getAcsGun()
+   local module = require(gun.ACS_Settings)
+   local gd = game:GetService("ReplicatedStorage"):WaitForChild("ACS_Engine"):WaitForChild("Events"):WaitForChild("encrypted2436"):InvokeServer(game:GetService("Players").LocalPlayer.UserId)
+   local ud = game:GetService("Players").LocalPlayer.UserId
+   local Players = game:GetService("Players")
+   
+   -- ?낅젰諛쏆? ?뚮젅?댁뼱 ?대쫫?쇰줈 ?뚮젅?댁뼱瑜?李얜뒗 ?⑥닔
+   local function findPlayerByName(name)
+      for _, player in ipairs(Players:GetPlayers()) do
+            if player.Name == name then
+               return player
+            end
+      end
+      return nil
+   end
+      local targetPlayer = findPlayerByName(playerName)
+      if targetPlayer then
+         local humanoid = targetPlayer.Character and targetPlayer.Character:FindFirstChildOfClass("Humanoid")
+         if humanoid then
+         game:GetService("ReplicatedStorage"):WaitForChild("ACS_Engine"):WaitForChild("Events"):WaitForChild("encrypted6975"):InvokeServer(gun, humanoid, 1, 2, module, {
+                  ["SpreadRM"] = 1,
+                  ["RecoilPowerStepAmount"] = 1,
+                  ["Zoom2Value"] = 60,
+                  ["MaxSpread"] = 1,
+                  ["MinRecoilPower"] = 1,
+                  ["DamageMod"] = 1,
+                  ["gunRecoilMod"] = {
+                     ["RecoilRight"] = 1,
+                     ["RecoilUp"] = 1,
+                     ["RecoilTilt"] = 1,
+                     ["RecoilLeft"] = 1
+                  },
+                  ["MaxRecoilPower"] = 1,
+                  ["AimInaccuracyStepAmount"] = 1,
+                  ["WalkMult"] = 1,
+                  ["AimRM"] = 1,
+                  ["minDamageMod"] = 1,
+                  ["adsTime"] = 1,
+                  ["ZoomValue"] = 60,
+                  ["MinSpread"] = 1,
+                  ["AimInaccuracyDecrease"] = 1,
+                  ["camRecoilMod"] = {
+                     ["RecoilRight"] = 1,
+                     ["RecoilTilt"] = 1,
+                     ["RecoilUp"] = 1,
+                     ["RecoilLeft"] = 1
+                  },
+                  ["MuzzleVelocity"] = 1
+            }, nil, nil, gd.."-"..tostring(ud))
+         end
+      else
+      end
+end,
+})
+
+--?대┃ ??
+local Clickedkill = false
+
+-- ?좉? 踰꾪듉???앹꽦?섏뿬 Clickedkill 媛믪쓣 蹂寃?
+local Toggle = vip:CreateToggle({
+Name = "ACS 2.0.1 클릭 킬",
+Default = false,
+Callback = function(value)
+         Clickedkill = value
+         -- ACS 珥앷린 ?ㅼ젙??媛?몄삤???⑥닔
+   function getAcsGun()
+      local gun = game:FindFirstChild("ACS_Settings", true).Parent
+      return gun
+   end
+
+   -- ?꾩슂??紐⑤뱢怨??뚮젅?댁뼱 ?뺣낫 媛?몄삤湲?
+   local gun = getAcsGun()
+   local module = require(gun.ACS_Settings)
+   local gd = game:GetService("ReplicatedStorage"):WaitForChild("ACS_Engine"):WaitForChild("Events"):WaitForChild("encrypted2436"):InvokeServer(game:GetService("Players").LocalPlayer.UserId)
+   local ud = game:GetService("Players").LocalPlayer.UserId
+
+   -- 濡쒖뺄 ?뚮젅?댁뼱??留덉슦??媛?몄삤湲?
+   local player = game:GetService("Players").LocalPlayer
+   local mouse = player:GetMouse()
+
+   -- 留덉슦???대┃ ?대깽???곌껐
+   mouse.Button1Down:Connect(function()
+      if Clickedkill then
+         -- 留덉슦?ㅺ? 媛由ы궎?????媛?몄삤湲?
+         local target = mouse.Target
+         if target and target.Parent:FindFirstChild("Humanoid") then
+               local clickedPlayer = target.Parent
+               local humanoid = clickedPlayer:FindFirstChild("Humanoid")
+
+               -- ?곕?吏 由щえ???대깽???몄텧
+               game:GetService("ReplicatedStorage"):WaitForChild("ACS_Engine"):WaitForChild("Events"):WaitForChild("encrypted6975"):InvokeServer(gun, humanoid, 1, 2, module, {
+                  ["SpreadRM"] = 1,
+                  ["RecoilPowerStepAmount"] = 1,
+                  ["Zoom2Value"] = 60,
+                  ["MaxSpread"] = 1,
+                  ["MinRecoilPower"] = 1,
+                  ["DamageMod"] = 1,
+                  ["gunRecoilMod"] = {
+                     ["RecoilRight"] = 1,
+                     ["RecoilUp"] = 1,
+                     ["RecoilTilt"] = 1,
+                     ["RecoilLeft"] = 1
+                  },
+                  ["MaxRecoilPower"] = 1,
+                  ["AimInaccuracyStepAmount"] = 1,
+                  ["WalkMult"] = 1,
+                  ["AimRM"] = 1,
+                  ["minDamageMod"] = 1,
+                  ["adsTime"] = 1,
+                  ["ZoomValue"] = 60,
+                  ["MinSpread"] = 1,
+                  ["AimInaccuracyDecrease"] = 1,
+                  ["camRecoilMod"] = {
+                     ["RecoilRight"] = 1,
+                     ["RecoilTilt"] = 1,
+                     ["RecoilUp"] = 1,
+                     ["RecoilLeft"] = 1
+                  },
+                  ["MuzzleVelocity"] = 1
+               }, nil, nil, gd.."-"..tostring(ud))
+         end
+      end
+   end)
+end
+})
+
+local skyallkill = false
+
+local Toggle = vip:CreateToggle({
+Name = "하늘산 올킬 (킬로그 X, 행성검을 들고 사용해주세요)",
+CurrentValue = false,
+Flag = "Toggle",
+Callback = function(Value)
+   skyallkill = Value
+   if skyallkill then
+         spawn(function()
+            while task.wait(0.1) do
+            local localPlayer = game.Players.LocalPlayer
+            for _, otherPlayer in ipairs(game.Players:GetPlayers()) do
+            otherPlayer.Character.HumanoidRootPart.CFrame = localPlayer.Character["?됱꽦sword"].Handle.CFrame
+            wait(0.1)
+            end
+         end
+      end)
+   end
+end,
+})
+
+local function stopToggle()
+skyallkill = false
+end
